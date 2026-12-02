@@ -1,0 +1,73 @@
+{
+  "1705840934917": {
+    "id": "1705840934917",
+    "alias": "Frigate Notifications (0.12.0.2)",
+    "description": "Front Door to Nic's Phone",
+    "use_blueprint": {
+      "path": "SgtBatten/Stable.yaml",
+      "input": {
+        "camera": "camera.front_door",
+        "notify_device": "ee055f42bdc9b840267d0a1dbaa26e6b",
+        "message": "{{ label }} detected - {{ camera_name }}",
+        "critical": "true",
+        "icon": "door",
+        "debug": false,
+        "zone_filter": true,
+        "zones": [
+          "close_enough_to_house",
+          "driveway"
+        ],
+        "labels": [
+          "person",
+          "car"
+        ],
+        "url_1": "{{base_url}}/api/frigate/notifications/{{id}}/{{camera}}/clip.mp4",
+        "tap_action": "/ccab4aaf_frigate/dashboard",
+        "color": "cyan"
+      }
+    }
+  },
+  "1728006731846": {
+    "id": "1728006731846",
+    "alias": "Girls Moving At Night",
+    "description": "",
+    "use_blueprint": {
+      "path": "SgtBatten/Stable.yaml",
+      "input": {
+        "camera": "camera.girls_room",
+        "notify_device": "ee055f42bdc9b840267d0a1dbaa26e6b",
+        "message": "{{ label }} detected - {{ camera_name }}",
+        "alert_once": false,
+        "zone_filter": true,
+        "zone_multi": false,
+        "labels": [
+          "person"
+        ],
+        "zones": [
+          "Girls_Active"
+        ],
+        "disable_times": [
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20"
+        ],
+        "icon": "mdi:cctv",
+        "cooldown": 300,
+        "silence_timer": 45,
+        "color": "indigo"
+      }
+    }
+  }
+}
