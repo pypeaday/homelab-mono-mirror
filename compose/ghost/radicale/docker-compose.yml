@@ -1,0 +1,27 @@
+services:
+  radicale:
+    image: "tomsquest/docker-radicale:3.9.2.0"
+    container_name: "radicale"
+    environment:
+      TZ: "America/Chicago"
+    volumes:
+      - "/tank/encrypted/docker/radicale/data:/data:rw"
+      - "/tank/encrypted/docker/radicale/config:/config:ro"
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: "256m"
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.cal.rule: Host(`cal.paynepride.com`)
+      traefik.http.routers.cal.tls.certresolver: letsencrypt
+      traefik.http.routers.cal.tls.domains[0].main: "paynepride.com"
+      traefik.http.routers.cal.tls.domains[0].sans: "*.paynepride.com"
+      traefik.http.services.cal.loadbalancer.server.port: "5232"
+    networks:
+      - phantomlink
+
+networks:
+  phantomlink:
+    external: true

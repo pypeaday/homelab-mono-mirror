@@ -1,0 +1,28 @@
+services:
+  web:
+    image: git.paynepride.com/nic/devin-usage-dashboard:latest
+    container_name: devin-usage-dashboard
+    restart: unless-stopped
+    mem_limit: 128m
+    memswap_limit: 128m
+    networks:
+      - phantomlink
+    volumes:
+      - /tank/encrypted/docker/devin-usage-dashboard/data:/usr/share/nginx/html/data:ro
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.devin-usage.entrypoints: "websecure"
+      traefik.http.routers.devin-usage.rule: "Host(`devin-usage.paynepride.com`)"
+      traefik.http.routers.devin-usage.tls.certresolver: letsencrypt
+      traefik.http.routers.devin-usage.tls.domains[0].main: "paynepride.com"
+      traefik.http.routers.devin-usage.tls.domains[0].sans: "*.paynepride.com"
+      traefik.http.services.devin-usage.loadbalancer.server.port: "80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/healthz >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+networks:
+  phantomlink:
+    external: true

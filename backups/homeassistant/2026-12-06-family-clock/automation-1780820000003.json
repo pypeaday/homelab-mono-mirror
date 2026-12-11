@@ -1,0 +1,43 @@
+{
+  "id": "1780820000003",
+  "alias": "Family Clock - Child One school schedule",
+  "description": "Weekday schedule-driven category for a child without a phone. Edit start/end times and enable the matching schedule boolean on the Family Clock dashboard.",
+  "triggers": [
+    {
+      "platform": "time",
+      "at": "input_datetime.family_child_one_school_start"
+    },
+    {
+      "platform": "time",
+      "at": "input_datetime.family_child_one_school_end"
+    },
+    {
+      "platform": "state",
+      "entity_id": [
+        "input_datetime.family_child_one_school_start",
+        "input_datetime.family_child_one_school_end",
+        "input_boolean.family_child_one_schedule_enabled"
+      ]
+    },
+    {
+      "platform": "time_pattern",
+      "minutes": "/15"
+    },
+    {
+      "platform": "homeassistant",
+      "event": "start"
+    }
+  ],
+  "actions": [
+    {
+      "action": "input_select.select_option",
+      "target": {
+        "entity_id": "input_select.family_child_one_location"
+      },
+      "data": {
+        "option": "{% if not is_state('input_boolean.family_child_one_schedule_enabled','on') %}{{ states('input_select.family_child_one_location') }}{% else %}{% set start=today_at(states('input_datetime.family_child_one_school_start')) %}{% set end=today_at(states('input_datetime.family_child_one_school_end')) %}{% if now().weekday() < 5 and start <= now() < end %}School{% else %}Home{% endif %}{% endif %}"
+      }
+    }
+  ],
+  "mode": "single"
+}
