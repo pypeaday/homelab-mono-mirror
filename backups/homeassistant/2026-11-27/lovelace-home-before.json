@@ -1,0 +1,364 @@
+{
+  "id": 11,
+  "type": "result",
+  "success": true,
+  "result": {
+    "views": [
+      {
+        "title": "Home",
+        "cards": [
+          {
+            "type": "entities",
+            "entities": [
+              {
+                "entity": "binary_sensor.garage_door_sensor_opening",
+                "name": "Garage Door",
+                "secondary_info": "last-updated"
+              },
+              {
+                "entity": "binary_sensor.door_monitor_02_opening",
+                "name": "Playroom",
+                "secondary_info": "last-updated"
+              },
+              {
+                "entity": "binary_sensor.door_monitor_03_opening",
+                "name": "Front Door",
+                "secondary_info": "last-updated"
+              },
+              {
+                "entity": "binary_sensor.door_monitor_04_opening_3",
+                "name": " Kitchen",
+                "secondary_info": "last-updated"
+              },
+              {
+                "entity": "binary_sensor.dm_gun_safe_opening"
+              }
+            ],
+            "title": "Doors!",
+            "state_color": true
+          },
+          {
+            "type": "entities",
+            "entities": [
+              "select.human_presence_detector_01_detection_sensitivity",
+              "sensor.human_presence_detector_01_last_illumination_state",
+              "binary_sensor.human_presence_detector_01_occupancy"
+            ],
+            "title": "Nic's Office"
+          },
+          {
+            "type": "history-graph",
+            "entities": [
+              {
+                "entity": "sensor.temp_and_humidity_02_temperature_2"
+              },
+              {
+                "entity": "sensor.temp_and_humidity_02_humidity_2"
+              }
+            ],
+            "hours_to_show": 36,
+            "title": "Outside Temp"
+          },
+          {
+            "type": "entities",
+            "entities": [
+              {
+                "entity": "sun.sun"
+              },
+              {
+                "entity": "sensor.temp_and_humidity_02_temperature_2"
+              },
+              {
+                "entity": "sensor.temp_and_humidity_02_humidity_2"
+              }
+            ],
+            "title": "Outside"
+          },
+          {
+            "type": "entities",
+            "entities": [
+              {
+                "entity": "sensor.smart_plug_02_power_2"
+              },
+              {
+                "entity": "sensor.smart_plug_02_voltage_2"
+              },
+              {
+                "entity": "sensor.smart_plug_02_current_2"
+              }
+            ],
+            "title": "Deep Freezer Power",
+            "state_color": true
+          },
+          {
+            "type": "history-graph",
+            "entities": [
+              {
+                "entity": "sensor.temp_and_humidity_01_temperature"
+              },
+              {
+                "entity": "sensor.temp_and_humidity_01_humidity"
+              }
+            ],
+            "title": "Basement Temp",
+            "hours_to_show": 24
+          },
+          {
+            "type": "entities",
+            "entities": [
+              {
+                "entity": "binary_sensor.motion_detector_01_occupancy",
+                "name": "MD Detection",
+                "secondary_info": "last-updated",
+                "icon": "mdi:motion-sensor"
+              }
+            ],
+            "title": "Basement Motion",
+            "state_color": true
+          },
+          {
+            "type": "entities",
+            "entities": [
+              {
+                "entity": "sensor.door_monitor_02_battery",
+                "name": "Playroom Door",
+                "secondary_info": "last-updated"
+              },
+              {
+                "entity": "sensor.door_monitor_03_battery",
+                "name": "Front Door",
+                "secondary_info": "last-updated"
+              },
+              {
+                "entity": "sensor.garage_door_sensor_battery",
+                "name": "Garage Door Sensor",
+                "secondary_info": "last-updated"
+              },
+              {
+                "entity": "sensor.temp_and_humidity_01_battery",
+                "name": "Freezer Temp Sensor",
+                "secondary_info": "last-updated"
+              },
+              {
+                "entity": "sensor.dm_gun_safe_battery",
+                "name": "Gun Sfe Sensor",
+                "secondary_info": "last-updated"
+              },
+              {
+                "entity": "sensor.motion_detector_01_battery",
+                "secondary_info": "last-updated"
+              },
+              {
+                "entity": "sensor.temp_and_humidity_02_battery_2",
+                "secondary_info": "last-updated"
+              },
+              {
+                "entity": "sensor.water_sensor_01_battery",
+                "secondary_info": "last-updated"
+              }
+            ],
+            "title": "Batteries",
+            "state_color": true
+          },
+          {
+            "type": "entities",
+            "entities": [
+              {
+                "entity": "sensor.smart_plug_01_power",
+                "secondary_info": "none"
+              },
+              {
+                "entity": "sensor.smart_plug_01_current",
+                "secondary_info": "last-updated"
+              },
+              {
+                "entity": "sensor.smart_plug_01_voltage"
+              }
+            ],
+            "title": "RyzenRender Power",
+            "state_color": true
+          },
+          {
+            "type": "history-graph",
+            "entities": [
+              {
+                "entity": "sensor.smart_plug_01_power"
+              }
+            ],
+            "title": "RyzenRender Power Consumption",
+            "hours_to_show": 24,
+            "max_y_axis": 0,
+            "fit_y_data": true,
+            "logarithmic_scale": true
+          },
+          {
+            "type": "entities",
+            "entities": [
+              "binary_sensor.water_sensor_01_moisture"
+            ]
+          },
+          {
+            "type": "entities",
+            "entities": [
+              {
+                "entity": "switch.smart_plug_05_switch",
+                "name": "Switch"
+              }
+            ],
+            "title": "SP 05"
+          }
+        ],
+        "icon": "mdi:home",
+        "badges": []
+      },
+      {
+        "title": "Frigate",
+        "path": "frigate",
+        "type": "panel",
+        "cards": [
+          {
+            "type": "custom:frigate-card",
+            "camera_entity": "camera.front_door",
+            "frigate_camera_name": "birdseye",
+            "view_default": "live",
+            "live_provider": "frigate-jsmpeg",
+            "dimensions": {},
+            "controls": {
+              "nextprev": "none"
+            },
+            "menu_mode": "below",
+            "menu_buttons": {
+              "live": false,
+              "snapshots": false,
+              "clips": false,
+              "frigate": false,
+              "frigate_ui": false,
+              "fullscreen": true
+            },
+            "elements": [],
+            "live_preload": false,
+            "cameras": [
+              {
+                "camera_entity": "camera.front_door",
+                "live_provider": "go2rtc"
+              },
+              {
+                "camera_entity": "camera.girls_closet"
+              },
+              {
+                "camera_entity": "camera.girls_room"
+              },
+              {
+                "camera_entity": "camera.playroom"
+              }
+            ],
+            "view": {
+              "default": "live",
+              "dark_mode": "on",
+              "camera_select": "live"
+            }
+          }
+        ],
+        "theme": "Draculaish",
+        "icon": "mdi:cctv"
+      },
+      {
+        "title": "Misc",
+        "path": "misc",
+        "icon": "mdi:account-question",
+        "cards": [
+          {
+            "type": "entities",
+            "entities": [
+              "switch.smart_plug_01_switch"
+            ],
+            "title": "Unicorn Lamp",
+            "theme": "Draculaish-Pink"
+          },
+          {
+            "type": "entities",
+            "entities": [
+              {
+                "entity": "sensor.nextcloud_paynepride_com_updates_available"
+              },
+              {
+                "entity": "sensor.nic_pixel_6_battery_state"
+              },
+              {
+                "entity": "sensor.nic_pixel_6_battery_level"
+              },
+              {
+                "entity": "binary_sensor.nic_pixel_6_is_charging"
+              }
+            ]
+          },
+          {
+            "type": "entity",
+            "entity": "sensor.local_ip"
+          },
+          {
+            "type": "entities",
+            "entities": [
+              "sensor.nextcloud_paynepride_com_amount_of_active_users_last_day",
+              "sensor.nextcloud_paynepride_com_amount_of_passwordless_link_shares",
+              "sensor.nextcloud_paynepride_com_cpu_load_last_1_minute",
+              "sensor.nextcloud_paynepride_com_cpu_load_last_15_minutes",
+              "sensor.nextcloud_paynepride_com_cpu_load_last_5_minutes"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Weather",
+        "path": "weather",
+        "icon": "mdi:sun-compass",
+        "cards": [],
+        "badges": [
+          {
+            "type": "entity",
+            "entity": "sensor.openweathermap_condition"
+          },
+          {
+            "type": "entity",
+            "show_name": false,
+            "show_state": true,
+            "show_icon": true,
+            "entity": "sensor.openweathermap_feels_like_temperature"
+          },
+          {
+            "type": "entity",
+            "entity": "sensor.openweathermap_humidity"
+          },
+          {
+            "type": "entity",
+            "entity": "sensor.openweathermap_snow"
+          },
+          {
+            "type": "entity",
+            "entity": "sensor.openweathermap_temperature"
+          },
+          {
+            "type": "entity",
+            "entity": "sensor.openweathermap_uv_index"
+          },
+          {
+            "type": "entity",
+            "entity": "sensor.openweathermap_weather"
+          },
+          {
+            "type": "entity",
+            "entity": "sensor.openweathermap_feels_like_temperature"
+          }
+        ]
+      },
+      {
+        "show_current": true,
+        "show_forecast": true,
+        "type": "weather-forecast",
+        "entity": "weather.openweathermap",
+        "forecast_type": "daily",
+        "cards": []
+      }
+    ]
+  }
+}

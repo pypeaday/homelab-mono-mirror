@@ -1,0 +1,12 @@
+generated_utc=2026-12-21T04:00:02Z
+== extracted recovery files ==
+ghost-id_rsa mode=600 size=2602
+ghost-vault-id_rsa mode=600 size=2602
+restic-password mode=600 size=97
+zfs-tank.key mode=600 size=32
+== initial vault state ==
+mounted	no
+keystatus	unavailable
+mountpoint	/tank/encrypted/nas/nic-home
+== copy key, load, mount at delegated user-writable path ==
+cannot mount 'tank/encrypted/nas/nic-home': Insufficient privileges

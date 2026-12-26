@@ -1,0 +1,33 @@
+services:
+  dashy:
+    image: lissy93/dashy:latest
+    container_name: dashy
+    restart: unless-stopped
+    mem_limit: 2g
+    memswap_limit: 2g
+    environment:
+      PORT: 8080
+    volumes:
+      - /tank/encrypted/docker/dashy:/app/user-data
+    networks:
+      - phantomlink
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.dashy.rule: "Host(`dashy.paynepride.com`)"
+      traefik.http.routers.dashy.entrypoints: "websecure"
+      traefik.http.routers.dashy.tls.certresolver: letsencrypt
+      traefik.http.routers.dashy.tls.domains[0].main: "paynepride.com"
+      traefik.http.routers.dashy.tls.domains[0].sans: "*.paynepride.com"
+      traefik.http.routers.dashy.middlewares: "authentik-forward@file"
+      traefik.http.services.dashy.loadbalancer.server.port: "8080"
+      # authentik forward-auth outpost endpoints on this domain (longer rule wins automatically)
+      traefik.http.routers.dashy-outpost.rule: "Host(`dashy.paynepride.com`) && PathPrefix(`/outpost.goauthentik.io/`)"
+      traefik.http.routers.dashy-outpost.entrypoints: "websecure"
+      traefik.http.routers.dashy-outpost.tls.certresolver: letsencrypt
+      traefik.http.routers.dashy-outpost.tls.domains[0].main: "paynepride.com"
+      traefik.http.routers.dashy-outpost.tls.domains[0].sans: "*.paynepride.com"
+      traefik.http.routers.dashy-outpost.service: "authentik-outpost@file"
+
+networks:
+  phantomlink:
+    external: true

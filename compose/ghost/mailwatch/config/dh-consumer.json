@@ -1,0 +1,16 @@
+{
+  "watcher_events": "/watcher-outbox/dh.jsonl",
+  "receipt_log": "/receipts/sent-log.jsonl",
+  "drafts_dir": "/drafts",
+  "state_dir": "/consumer",
+  "intake_file": "/handoff/intake.jsonl",
+  "suppression_cache": "/handoff/suppressions.json",
+  "notification_spool": "/consumer/notifications-spool.jsonl",
+  "heartbeat_file": "/consumer/heartbeat.json",
+  "gotify_url": "http://gotify:80/message",
+  "gotify_token_file": "/secrets/gotify-token",
+  "cockpit_base": "https://sendbench.paynepride.com",
+  "poll_interval_seconds": 15,
+  "account": "nic@mydigitalharbor.com",
+  "active_window_grace_days": 7
+}

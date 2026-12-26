@@ -1,0 +1,1625 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Docs for my homelab and all the things in it">
+      
+      
+        <meta name="author" content="Nic Payne">
+      
+      
+      
+      
+      
+        <link rel="prev" href="../homeassistant-upgrade-plan/">
+      
+      
+        <link rel="next" href="../sso-rollout/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.8">
+    
+    
+      
+        <title>Self-hosted SSO / IdP decision report - Homelab Mono</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.87aac699.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Homelab Mono" class="md-header__button md-logo" aria-label="Homelab Mono" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Homelab Mono
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Self-hosted SSO / IdP decision report
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Homelab Mono" class="md-nav__button md-logo" aria-label="Homelab Mono" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Homelab Mono
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-rocket" viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Homelab Mono(repo)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../golden-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Golden path: new app in the homelab
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../homeassistant-upgrade-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home Assistant upgrade plan — 2025.8.3 → 2026.12.x
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Self-hosted SSO / IdP decision report
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Self-hosted SSO / IdP decision report
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-tldr-ranked-recommendation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. TL;DR — ranked recommendation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-candidates" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Candidates
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Candidates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authentik" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Authentik
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authelia" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Authelia
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pocket-id" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pocket ID
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keycloak" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Keycloak
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kanidm" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Kanidm
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rauthy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rauthy
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-bucket-b-forward-auth-options-under-each-idp" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Bucket (b): forward-auth options under each IdP
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Bucket (b): forward-auth options under each IdP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#home-assistant-specifically" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Home Assistant specifically
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-comparison-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Comparison table
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-considered-and-excluded" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Considered and excluded
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-open-questions-unknowns" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Open questions / UNKNOWNs
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sso-rollout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SSO batch rollout plan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../compose/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compose
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../dataops/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dataops
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../devops/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Devops
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../original-docs/" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-rocket" viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Original docs
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Original docs
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../original-docs/markdown/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>Markdown</title><path d="M22.27 19.385H1.73A1.73 1.73 0 0 1 0 17.655V6.345a1.73 1.73 0 0 1 1.73-1.73h20.54A1.73 1.73 0 0 1 24 6.345v11.308a1.73 1.73 0 0 1-1.73 1.731zM5.769 15.923v-4.5l2.308 2.885 2.307-2.885v4.5h2.308V8.078h-2.308l-2.307 2.885-2.308-2.885H3.46v7.847zM21.232 12h-2.309V8.077h-2.307V12h-2.308l3.461 4.039z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Markdown in 5min
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../platform/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Platform
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_10">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Platform
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform/instructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Stuff
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Runbooks
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_11">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Runbooks
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runbooks/aurora-restic-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Restore aurora's home directory
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runbooks/power-maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Power &amp; Maintenance Runbook
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-tldr-ranked-recommendation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. TL;DR — ranked recommendation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-candidates" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Candidates
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Candidates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authentik" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Authentik
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authelia" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Authelia
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pocket-id" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pocket ID
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keycloak" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Keycloak
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kanidm" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Kanidm
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rauthy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rauthy
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-bucket-b-forward-auth-options-under-each-idp" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Bucket (b): forward-auth options under each IdP
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Bucket (b): forward-auth options under each IdP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#home-assistant-specifically" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Home Assistant specifically
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-comparison-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Comparison table
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-considered-and-excluded" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Considered and excluded
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-open-questions-unknowns" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Open questions / UNKNOWNs
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="self-hosted-sso-idp-decision-report">Self-hosted SSO / IdP decision report<a class="headerlink" href="#self-hosted-sso-idp-decision-report" title="Permanent link">&para;</a></h1>
+<p>Date: 2026-12-20. Facts verified against primary sources (official docs, GitHub releases, vendor pages) on that date.</p>
+<p>Scope: ~70 docker-compose services behind Traefik at <code>*.paynepride.com</code>; users = 1 admin + non-technical family. Apps split into (a) native OIDC (immich, komodo, paperless-ngx, grist, karakeep, nextcloud, forgejo, linkding, miniflux, homebox, portainer, actual-budget, affine) and (b) no OIDC (*arrs, frigate, gotify, homepage, syncthing, freshrss, kanboard, code-server, jellyseerr/ombi, transmission, tdarr, archivebox, Home Assistant).</p>
+<hr />
+<h2 id="1-tldr-ranked-recommendation">1. TL;DR — ranked recommendation<a class="headerlink" href="#1-tldr-ranked-recommendation" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Authentik</strong> — the only candidate that covers <em>all three</em> needs natively: OIDC provider, Traefik forward-auth via the proxy provider (incl. a domain-level mode that covers every <code>*.paynepride.com</code> app with one object), and an LDAP outpost. Best-in-class self-service UX (invitation links, email recovery, MFA enrollment) for family users, plus the largest integration catalog. Cost: ~1 GiB RAM, 3 containers, UI-driven config (not pure YAML), open-core enterprise tier.</li>
+<li><strong>Authelia</strong> — best architectural fit for bucket (b) and for git-managed config: one container, everything declarative YAML, forward-auth is its core feature, per-app ACLs live in <code>configuration.yml</code>. Weaknesses: OIDC provider is still officially beta (though OpenID Certified and widely used), file-backend user management is minimal, no invitation/self-signup flow.</li>
+<li><strong>Rauthy</strong> — dark horse. Tiny Rust single container, Apache-2.0, real forward-auth endpoint (session-bound, OIDC-backed), passkeys, self-service account dashboard. Still <code>v0.x</code> with a small community; thin per-app integration docs.</li>
+<li><strong>Pocket ID</strong> — best login UX of the lot (passkey-only, OIDC Certified), but strictly OIDC: every bucket-(b) app needs a sidecar (oauth2-proxy/tinyauth), which is most of your services. Good companion, weak sole IdP.</li>
+<li><strong>Kanidm</strong> — solid IdM with good OIDC, but CLI-centric administration, strict client requirements, no forward-auth component, and painful domain-rename footguns. Oriented at unix/PAM fleets more than app SSO.</li>
+<li><strong>Keycloak</strong> — works, but confirmed as the heaviest operationally: JVM, ~0.7–1.2 GiB, realm/client model, no forward-auth component. Nothing in 2025–2026 made it meaningfully lighter for this use case.</li>
+</ol>
+<p><strong>Concrete suggestion:</strong> Authentik as the IdP; domain-level forward-auth for the no-OIDC apps you don't need per-user policies on, single-app proxy providers where you do; <code>hass-oidc-auth</code> for Home Assistant (see §HA). If minimal resource footprint and pure-YAML matter more than self-service UX, swap in Authelia — it is a defensible #1 too.</p>
+<hr />
+<h2 id="2-candidates">2. Candidates<a class="headerlink" href="#2-candidates" title="Permanent link">&para;</a></h2>
+<h3 id="authentik">Authentik<a class="headerlink" href="#authentik" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Version/cadence:</strong> <code>2026.11.1</code> (2026-12-17). Roughly quarterly feature releases (2026.2 → 2026.5 → 2026.8 → 2026.11) with patch trains per branch; ~3 branches maintained in parallel. (<a href="https://github.com/goauthentik/authentik/releases">releases</a>, <a href="https://versiondrift.dev/p/authentik">versiondrift lifecycle</a>)</li>
+<li><strong>License model:</strong> MIT core; code under <code>authentik/enterprise/</code> is under a separate subscription license enabled by a license key (<a href="https://github.com/goauthentik/authentik/discussions/18682">license clarification discussion</a>, <a href="https://docs.goauthentik.io/enterprise/">enterprise docs</a>). Free tier covers <em>all protocols</em> — OIDC, SAML, LDAP, SCIM, RADIUS, Kerberos, <strong>Proxy</strong>, token exchange — i.e. everything this homelab needs. Enterprise gates are things like external IdP sources (Google Workspace/Entra), password-history/lockout compliance, enhanced audit export, PAM, scheduled offboarding — $5/user/month workforce. (<a href="https://goauthentik.io/pricing/">pricing</a>, <a href="https://docs.goauthentik.io/enterprise/enterprise-features/">enterprise features</a>)</li>
+<li><strong>Governance:</strong> Authentik Security Inc is a public benefit company, VC-backed (Open Core Ventures seed; Aviso Ventures round May 2025; ~$2M total per trackers). No acquisition. Open-core drift is the standing risk; the pricing FAQ states OSS features won't be moved to Enterprise. (<a href="https://pitchbook.com/profiles/company/535387-51">PitchBook</a>, <a href="https://www.caplight.com/company/goauthentik">Caplight</a>, <a href="https://goauthentik.io/blog/2022-11-02-the-next-step-for-authentik/">PBC announcement</a>)</li>
+<li><strong>Footprint:</strong> official floor is 2 CPU / 2 GB RAM; measured <strong>~0.9–1.0 GiB idle across 3 containers</strong> (server ~480–730 MB, worker ~315 MB, postgres ~70–100 MB — no Redis in the current compose). Worker mounts the Docker socket to auto-manage outposts (removable). (<a href="https://docs.goauthentik.io/install-config/install/docker-compose/">install requirements</a>, <a href="https://sizemyserver.io/apps/authentik/">measured</a>, <a href="https://selfhostbench.com/authentik-docker-compose/">measured 2</a>)</li>
+<li><strong>Forward-auth/Traefik:</strong> first-class. Proxy provider has two forward-auth modes: <em>single application</em> (route the app + <code>/outpost.goauthentik.io</code> to the outpost) and <em>domain level</em> (one provider, cookie domain <code>paynepride.com</code>, covers all subdomains — but no per-app authorization rules). Traefik <code>forwardAuth</code> middleware points at <code>http://&lt;outpost&gt;:9000/outpost.goauthentik.io/auth/traefik</code> and passes identity headers to upstreams. Embedded outpost means <strong>zero extra containers</strong>. (<a href="https://docs.goauthentik.io/add-secure-apps/providers/proxy/forward_auth/">forward auth</a>, <a href="https://docs.goauthentik.io/add-secure-apps/providers/proxy/server_traefik/">Traefik guide</a>, <a href="https://docs.goauthentik.io/add-secure-apps/providers/proxy/">proxy provider</a>)</li>
+<li><strong>LDAP:</strong> LDAP provider + LDAP outpost for apps that only speak LDAP. (<a href="https://goauthentik.io/pricing/">providers overview</a>)</li>
+<li><strong>Self-service:</strong> strongest here — invitation links/emails for enrollment, admin-created or emailed recovery links, configurable recovery flows with email + MFA verification, user settings page for MFA/passkey enrollment. (<a href="https://docs.goauthentik.io/users-sources/user/invitations/">invitations</a>, <a href="https://docs.goauthentik.io/users-sources/user/user_basic_operations/">recovery</a>, <a href="https://docs.goauthentik.io/add-secure-apps/flows-stages/flow/flows/">example flows</a>)</li>
+<li><strong>Integration catalog:</strong> ~270 guides. For your stack, verified in the sitemap 2026-12-20: <strong>immich, komodo, paperless-ngx, karakeep, nextcloud, forgejo (+gitea), miniflux, portainer, actual-budget, affine, sonarr, radarr, seerr (jellyseerr), gotify, freshrss, kanboard, homarr, home-assistant, coder</strong> (<a href="https://integrations.goauthentik.io/">catalog</a>, <a href="https://integrations.goauthentik.io/sitemap.xml">sitemap</a>). <strong>No official guide found for:</strong> grist, linkding, homebox, code-server, prowlarr, lidarr, bazarr, readarr, frigate, homepage (gethomepage), syncthing, transmission, tdarr, archivebox — all still coverable via generic OIDC or the proxy provider.</li>
+<li><strong>Cons for this lab:</strong> UI-centric config (blueprints/API exist for git-ops but are awkward); ~1 GiB is the biggest single-service footprint on the list; vendor open-core trajectory is worth watching.</li>
+</ul>
+<h3 id="authelia">Authelia<a class="headerlink" href="#authelia" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Version:</strong> <code>v4.39.28</code> (2026-09-17); very fast patch cadence (~biweekly), Apache-2.0, single Go binary. (<a href="https://github.com/authelia/authelia/releases">releases</a>, <a href="https://www.authelia.com/">site</a>)</li>
+<li><strong>OIDC provider:</strong> OpenID Certified (Basic/Implicit/Hybrid/Form Post/Config OP) but the project itself still calls it "effectively on the roadmap as a beta … very comprehensive and well implemented already" — plan for occasional breaking changes, pin versions. (<a href="https://github.com/authelia/authelia">README</a>)</li>
+<li><strong>Backends:</strong> file (YAML, hashed passwords) or LDAP (OpenLDAP/FreeIPA/AD recommended for production). No built-in user database server beyond the file. (<a href="https://github.com/authelia/authelia/blob/master/docs/content/configuration/first-factor/introduction.md">first-factor docs</a>)</li>
+<li><strong>Self-service:</strong> user control panel since 4.38; password change and email-token password reset built in (can be disabled or redirected to a custom URL; admins can trigger resets). No self-registration/invitation flow — <code>registration</code> only supports a <code>custom_url</code> to an external portal. (<a href="https://www.authelia.com/roadmap/active/dashboard-control-panel-for-users/">roadmap</a>, <a href="https://github.com/authelia/authelia/blob/master/config.template.yml">config template</a>, <a href="https://github.com/authelia/authelia/blob/master/api/openapi.yml">reset API</a>)</li>
+<li><strong>Passkeys:</strong> WebAuthn supported, incl. passkey login; post-quantum crypto work landed in 4.39. (<a href="https://github.com/authelia/authelia">README</a>)</li>
+<li><strong>Forward-auth/Traefik:</strong> this is Authelia's primary design goal. One <code>forwardAuth</code> middleware; authorization per app is an <code>access_control</code> rule keyed on domain — everything is <code>configuration.yml</code>, so per-app effort is ~5 YAML lines, fully git-manageable. Session cookies are issued per-domain via the <code>session.cookies</code> list, so one login covers any subset of subdomains. (<a href="https://www.authelia.com/integration/proxies/traefik/">Traefik integration</a>, <a href="https://www.authelia.com/configuration/session/introduction/">session config</a>)</li>
+<li><strong>OIDC client config:</strong> declarative <code>identity_providers.oidc.clients</code> in <code>configuration.yml</code>. (<a href="https://www.authelia.com/configuration/identity-providers/openid-connect/clients/">clients config</a>)</li>
+<li><strong>Cons for this lab:</strong> family user onboarding is manual (admin edits the users file or LDAP; no invite email flow); OIDC beta label; file backend means users can't self-serve much beyond password reset/MFA.</li>
+</ul>
+<h3 id="pocket-id">Pocket ID<a class="headerlink" href="#pocket-id" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Version/maturity:</strong> <code>v3.3.0</code> released <strong>today</strong> (2026-12-20); v3.0 shipped 2026-12-10 with breaking changes (pin a major tag). OIDC Certified, BSD-2-Clause, ~11k stars. (<a href="https://github.com/pocket-id/pocket-id/releases">releases</a>, <a href="https://github.com/pocket-id/pocket-id">repo</a>)</li>
+<li><strong>Model:</strong> passkey-only — <em>no passwords at all</em>. Sign-in is WebAuthn; fallbacks are "use another device" (QR approval), admin-issued one-time login codes/links, optional email login codes, and a CLI <code>one-time-access-token</code> escape hatch for a locked-out admin. v3 hides extras (LDAP sync, API keys) behind feature toggles. (<a href="https://pocket-id.org/docs/guides/sign-in-methods">sign-in methods</a>, <a href="https://pocket-id.org/docs/troubleshooting/account-recovery">account recovery</a>, <a href="https://pocket-id.org/docs/setup/user-management">user management</a>, <a href="https://github.com/pocket-id/pocket-id/releases/tag/v3.0.0">v3.0.0 notes</a>)</li>
+<li><strong>Forward-auth:</strong> <strong>none</strong> — "Pocket ID only speaks OpenID Connect, so it can't protect those by itself." Official docs instead document pairing with oauth2-proxy, tinyauth, caddy-security, a Traefik <code>traefik-oidc-auth</code> plugin, or Traefik Forward Auth. (<a href="https://pocket-id.org/docs/guides/proxy-services">proxy-services guide</a>)</li>
+<li><strong>Family fit:</strong> arguably the nicest UX — but every family member needs a passkey-capable device, and recovery means asking the admin for a code (or email codes if enabled). For kids' devices, verify passkey support per device before committing. </li>
+<li><strong>Cons:</strong> covering bucket (b) means a second auth layer (oauth2-proxy ≈ +1 container per app, or one tinyauth), so it's IdP + sidecar, not one system.</li>
+</ul>
+<h3 id="keycloak">Keycloak<a class="headerlink" href="#keycloak" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Version:</strong> 26.8.x current (26.8.2 measured 2026-11-27). Apache-2.0. (<a href="https://sizemyserver.io/apps/keycloak/">measured</a>)</li>
+<li><strong>Footprint:</strong> ~700 MiB idle single container with embedded H2 (~575 MiB app alone in another benchmark, up to ~1.2 GB under load); JVM wants a memory limit set — recommended 2 GB, base ~1250 MB incl. caches for a production pod. (<a href="https://sizemyserver.io/apps/keycloak/">sizemyserver</a>, <a href="https://docs.redhat.com/ko/documentation/red_hat_build_of_keycloak/26.2/html/server_configuration_guide/containers___specifying-different-memory-settings">Red Hat sizing</a>, <a href="https://www.keycloak.org/high-availability/single-cluster/concepts-memory-and-cpu-sizing">Keycloak HA sizing</a>)</li>
+<li><strong>"Overkill" verdict:</strong> mostly <strong>confirmed</strong>. RAM is now comparable to Authentik, but you pay in operational surface: realm/client/spi concepts, no forward-auth component (bucket (b) still needs oauth2-proxy or similar), slow JVM startup, and upgrades that regularly need release-note review. Realm import/export exists for declarative config but is clunkier than YAML files.</li>
+<li><strong>Changed in 2025–26?</strong> Nothing that reduces homelab burden — no official lightweight distribution.</li>
+</ul>
+<h3 id="kanidm">Kanidm<a class="headerlink" href="#kanidm" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Version:</strong> <code>v1.12.4</code> (2026-12-15); quarterly-ish majors, MPL-2.0. Two HIGH-severity patches in Nov–Dec 2026 — actively maintained, but security churn is real. (<a href="https://github.com/kanidm/kanidm/releases">releases</a>, <a href="https://github.com/kanidm/kanidm/blob/master/RELEASE_NOTES.md">release notes</a>)</li>
+<li><strong>OIDC:</strong> full OAuth2/OIDC but deliberately strict — requires HTTP basic client auth, PKCE S256, and <strong>ES256</strong> token signatures; clients that can't comply need "extended options for legacy clients." Strict redirect-URI enforcement once blocked upgrades until every client was fixed. (<a href="https://kanidm.github.io/kanidm/stable/integrations/oauth2.html">oauth2 docs</a>, <a href="https://ejiek.id/tips/kanidm-1dot4-update/">upgrade-failure example</a>)</li>
+<li><strong>Forward-auth:</strong> none — Kanidm has no proxy/outpost component.</li>
+<li><strong>Operational caveats the docs themselves warn about:</strong> the domain name is security-critical and effectively permanent — renaming breaks <em>all</em> enrolled WebAuthn credentials and SPNs; docs devote a whole chapter to choosing it correctly the first time. Admin is CLI-centric (<code>kanidm</code> client tools), which fights "non-technical family" needs. (<a href="https://kanidm.github.io/kanidm/master/choosing_a_domain_name.html">choosing a domain</a>, <a href="https://kanidm.github.io/kanidm/stable/domain_rename.html">domain rename</a>, <a href="https://kanidm.github.io/kanidm/stable/server_configuration.html">server config</a>)</li>
+<li><strong>Fit:</strong> excellent for unix/PAM/SSH identity; as an app-SSO hub it's the least forgiving option on this list.</li>
+</ul>
+<h3 id="rauthy">Rauthy<a class="headerlink" href="#rauthy" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Version:</strong> <code>v0.38.4</code> (2026-12-15) — still 0.x; Rust, Apache-2.0, single maintainer, small community. (<a href="https://github.com/sebadob/rauthy/releases">releases</a>, <a href="https://github.com/sebadob/rauthy">repo</a>)</li>
+<li><strong>Forward-auth: yes, natively</strong> — a simple JWT-check endpoint plus a newer session-bound OIDC-backed forward-auth (<code>/auth/v1/clients/{id}/forward_auth</code> + callback) that redirects to Rauthy login, supports revocation and CSRF checks, and can inject user headers. Docs explicitly caution about the pitfalls of header-based authz. (<a href="https://sebadob.github.io/rauthy/work/forward_auth.html">forward auth docs</a>, <a href="https://github.com/sebadob/rauthy/blob/HEAD/CHANGELOG.md">changelog</a>)</li>
+<li><strong>Self-service:</strong> user account dashboard, email-based password reset, passkey/FIDO2 + TOTP MFA, upstream IdP login, SCIM, PAM/SSH. (<a href="https://community-scripts.org/scripts/rauthy?from=home">community-scripts feature list</a>)</li>
+<li><strong>Cons:</strong> 0.x churn (v0.37.0 required a full-cluster shutdown for HA upgrades), minimal third-party integration docs, single-maintainer bus factor.</li>
+</ul>
+<hr />
+<h2 id="3-bucket-b-forward-auth-options-under-each-idp">3. Bucket (b): forward-auth options under each IdP<a class="headerlink" href="#3-bucket-b-forward-auth-options-under-each-idp" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>IdP</th>
+<th>Native forward-auth under Traefik</th>
+<th>Per-app effort</th>
+<th>If none: gap-fillers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Authentik</td>
+<td>Yes — proxy provider, embedded outpost. Domain-level mode = <strong>one</strong> provider for all of <code>*.paynepride.com</code> (cookie domain <code>paynepride.com</code>); single-app mode for per-app policies. (<a href="https://docs.goauthentik.io/add-secure-apps/providers/proxy/forward_auth/">docs</a>, <a href="https://docs.goauthentik.io/add-secure-apps/providers/proxy/server_traefik/">traefik</a>)</td>
+<td>Attach one <code>forwardAuth</code> middleware per router; per-app object only needed for distinct policies</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Authelia</td>
+<td>Yes — its core use case; <code>access_control</code> rules map domains → policy + groups in YAML. (<a href="https://www.authelia.com/integration/proxies/traefik/">traefik</a>)</td>
+<td>One middleware + ~5 lines of YAML per app</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Rauthy</td>
+<td>Yes — session-bound forward-auth endpoint. (<a href="https://sebadob.github.io/rauthy/work/forward_auth.html">docs</a>)</td>
+<td>Middleware per router; verify Traefik examples yourself — docs are thinner</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Pocket ID</td>
+<td>No.</td>
+<td>—</td>
+<td>oauth2-proxy per app (<a href="https://pocket-id.org/docs/guides/proxy-services">v7.15.6</a>), <strong>or one tinyauth</strong> guarding many apps via labels, or <code>traefik-oidc-auth</code> plugin. All documented officially. Extra complexity = one extra service (tinyauth) or per-app proxy containers</td>
+</tr>
+<tr>
+<td>Kanidm</td>
+<td>No.</td>
+<td>—</td>
+<td>Same oauth2-proxy/tinyauth options; Kanidm's strict OIDC is fine for these proxies since they implement PKCE</td>
+</tr>
+<tr>
+<td>Keycloak</td>
+<td>No.</td>
+<td>—</td>
+<td>oauth2-proxy (<code>keycloak-oidc</code> provider) is the well-trodden path</td>
+</tr>
+</tbody>
+</table>
+<p><strong>oauth2-proxy / tinyauth notes:</strong> oauth2-proxy <code>v7.15.6</code> (Nov 2026) is the conservative, generic-OIDC choice (~4 MB idle, MIT). Tinyauth <code>v5.2.0</code> (Sep 2026) is ~8 MB, has local users + LDAP + OAuth providers, supports Traefik/nginx/Caddy forward-auth, and since v5 is itself an OpenID Certified OP — but its README warns config changes often and it's single-maintainer (AGPL-3.0). (<a href="https://selfhostatlas.com/compare/oauth2-proxy-vs-tinyauth">comparison/measurements</a>, <a href="https://github.com/tinyauthapp/tinyauth/">tinyauth repo</a>)</p>
+<h3 id="home-assistant-specifically">Home Assistant specifically<a class="headerlink" href="#home-assistant-specifically" title="Permanent link">&para;</a></h3>
+<ul>
+<li>HA has <strong>no native OIDC</strong>; the long-open feature request is unshipped. (<a href="https://vdaluz.com/blog/home-assistant-sso-authentik-oidc">vdaluz writeup</a>)</li>
+<li><strong>Do not put forward-auth in front of HA</strong> — it breaks the Companion App. The maintainer of the de-facto OIDC component explicitly says Authelia proxy-mode + OIDC "will never be a supported setup." (<a href="https://github.com/christiaangoossens/hass-oidc-auth/issues/315">issue #315</a>)</li>
+<li><strong>2026 best practice:</strong> the HACS custom component <a href="https://github.com/christiaangoossens/hass-oidc-auth/"><code>hass-oidc-auth</code></a> — a spec-compliant additive login provider (local accounts remain as break-glass). Mobile app uses a device-code workaround since the companion app's embedded browser can't complete a full OAuth flow; long-lived tokens/automations are unaffected if the IdP is down. Official provider guides exist for <strong>authentik, Authelia, and Pocket ID</strong>. The older <code>hass-auth-header</code> approach was archived Oct 2025. (<a href="https://github.com/christiaangoossens/hass-oidc-auth/">repo</a>, <a href="https://richay.au/home-assistant-authentik-oidc-sso-2026/">2026 setup guide</a>, <a href="https://vdaluz.com/blog/home-assistant-sso-authentik-oidc">vdaluz</a>)</li>
+<li>Caveat: iOS companion-app WKWebView quirks still exist; an in-flight PR fixes the finish-page deep-link but upstream is cautious about merging it. (<a href="https://github.com/christiaangoossens/hass-oidc-auth/pull/317">PR #317</a>)</li>
+<li>Authentik also ships an official <a href="https://integrations.goauthentik.io/miscellaneous/home-assistant/">Home Assistant integration guide</a>.</li>
+</ul>
+<hr />
+<h2 id="4-comparison-table">4. Comparison table<a class="headerlink" href="#4-comparison-table" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Authentik</th>
+<th>Authelia</th>
+<th>Pocket ID</th>
+<th>Keycloak</th>
+<th>Kanidm</th>
+<th>Rauthy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Version (2026-12-20)</td>
+<td>2026.11.1</td>
+<td>v4.39.28</td>
+<td>v3.3.0</td>
+<td>26.8.x</td>
+<td>v1.12.4</td>
+<td>v0.38.4</td>
+</tr>
+<tr>
+<td>License</td>
+<td>MIT + open-core EE</td>
+<td>Apache-2.0</td>
+<td>BSD-2-Clause</td>
+<td>Apache-2.0</td>
+<td>MPL-2.0</td>
+<td>Apache-2.0</td>
+</tr>
+<tr>
+<td>Footprint</td>
+<td>~1 GiB, 3 containers (+outposts)</td>
+<td>~100 MB, 1 container</td>
+<td>tiny, 1 container</td>
+<td>~0.7–1.2 GiB, 1–2 containers</td>
+<td>small, 1 container</td>
+<td>tiny, 1 container</td>
+</tr>
+<tr>
+<td>OIDC provider</td>
+<td>Full</td>
+<td>Certified, officially beta</td>
+<td>Certified, passkey-only</td>
+<td>Full</td>
+<td>Full, strict (PKCE+ES256)</td>
+<td>Full</td>
+</tr>
+<tr>
+<td>Forward-auth</td>
+<td>Proxy provider/outpost (domain or per-app)</td>
+<td>Core feature</td>
+<td>None</td>
+<td>None</td>
+<td>None</td>
+<td>Native endpoint</td>
+</tr>
+<tr>
+<td>LDAP</td>
+<td>Outpost (provider)</td>
+<td>Backend only</td>
+<td>v3 sync extra</td>
+<td>Federation</td>
+<td>Native (it's an IdM)</td>
+<td>LDAP provider/upstream</td>
+</tr>
+<tr>
+<td>Self-service</td>
+<td>Invites, recovery links/email, MFA enroll, user settings</td>
+<td>Password reset/change, user panel; no invites</td>
+<td>Login codes, QR device sign-in, email codes; no passwords</td>
+<td>Full account console</td>
+<td>Credential-reset links, account portal</td>
+<td>Account dashboard, email reset</td>
+</tr>
+<tr>
+<td>Passkeys</td>
+<td>WebAuthn MFA</td>
+<td>WebAuthn/passkey login</td>
+<td>Only auth method</td>
+<td>WebAuthn</td>
+<td>First-class</td>
+<td>First-class</td>
+</tr>
+<tr>
+<td>Per-app docs for your stack</td>
+<td>~19/30 apps have official guides</td>
+<td>Generic OIDC + access_control rules</td>
+<td>Client examples + proxy guides</td>
+<td>Generic</td>
+<td>Generic</td>
+<td>Generic</td>
+</tr>
+<tr>
+<td>Config model</td>
+<td>UI/API (+blueprints)</td>
+<td>Declarative YAML</td>
+<td>UI (+env vars)</td>
+<td>UI/API (+realm export)</td>
+<td>CLI/TOML + HJSON migrations</td>
+<td>TOML/env + UI</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-considered-and-excluded">5. Considered and excluded<a class="headerlink" href="#5-considered-and-excluded" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Zitadel</strong> — relicensed Apache-2.0 → <strong>AGPL-3.0</strong> with v3 (March 2025); oriented at customer-facing IAM with organizations/multi-tenancy overhead and no forward-auth component. (<a href="https://zitadel.com/blog/apache-to-agpl">license change</a>, <a href="https://github.com/zitadel/zitadel/blob/main/LICENSING.md">LICENSING.md</a>)</li>
+<li><strong>Ory (Kratos + Hydra + Oathkeeper)</strong> — composable but a 3-service deployment and steep model complexity for a homelab; Oathkeeper could cover forward-auth but at Keycloak-level operational cost.</li>
+<li><strong>Logto</strong> — multi-tenant SaaS-oriented OIDC provider; self-hosting is supported but the product's center of gravity is hosted B2C identity.</li>
+<li><strong>Dex</strong> — an OIDC <em>connector</em> with no user store or self-service; needs an upstream IdP. Not a standalone answer.</li>
+<li><strong>FusionAuth</strong> — free self-hosted tier exists but it's closed-source freemium; excluded on principle vs the open-source options here.</li>
+<li><strong>LLDAP</strong> — LDAP user directory only, not an IdP (no OIDC at all). Could back Authelia's LDAP mode if wanted.</li>
+<li><strong>oauth2-proxy / tinyauth / traefik-forward-auth / vouch-proxy</strong> — auth <em>proxies</em>, not IdPs; covered above as gap-fillers.</li>
+<li><strong>issuerd</strong> — new lightweight OIDC IdP appearing in benchmarks (idle ~90 MB); too young/small to bet the front door on. (<a href="https://issuerd.org/performance/">perf page</a>)</li>
+</ul>
+<hr />
+<h2 id="6-open-questions-unknowns">6. Open questions / UNKNOWNs<a class="headerlink" href="#6-open-questions-unknowns" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Authelia OIDC GA timing:</strong> still labeled beta on the roadmap; no announced GA date. UNKNOWN.</li>
+<li><strong>Authentik idle RAM on this host</strong> vs published ~0.9–1.0 GiB measurements; and whether <code>AUTHENTIK_WEB__WORKERS=1</code> helps — flagged as a tuning knob, not verified locally. (<a href="https://github.com/goauthentik/authentik/issues/17869">issue #17869</a>)</li>
+<li><strong>Family passkey readiness for Pocket ID</strong> — depends on each member's devices/password-manager setup; not verifiable from docs. UNKNOWN per-device.</li>
+<li><strong><code>traefik-forward-auth</code> (tfa) Pocket ID support</strong> — the project's native <code>pocketID</code> provider is niche; maturity/maintenance unverified. Prefer oauth2-proxy or tinyauth. (<a href="https://pocket-id.org/docs/guides/proxy-services">pocket-id proxy guide</a>)</li>
+<li><strong>Home Assistant companion-app OIDC polish</strong> — device-code flow works, iOS WKWebView finish-page quirk has an unmerged PR (<a href="https://github.com/christiaangoossens/hass-oidc-auth/pull/317">#317</a>); long-term UX UNKNOWN.</li>
+<li><strong>Per-app OIDC quirks</strong> (immich mobile app callback, nextcloud <code>user_oidc</code> app, portainer strictness, etc.) — catalog guides exist for most bucket-(a) apps but each still needs hands-on validation; not exhaustively verified.</li>
+<li><strong>Rauthy Traefik middleware specifics</strong> — forward-auth endpoint is documented, but there's no official Traefik middleware reference page comparable to Authentik's/Authelia's; expect to write the <code>forwardAuth</code> config from the endpoint docs.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../homeassistant-upgrade-plan/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Home Assistant upgrade plan — 2025.8.3 → 2026.12.x">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Home Assistant upgrade plan — 2025.8.3 → 2026.12.x
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../sso-rollout/" class="md-footer__link md-footer__link--next" aria-label="Next: SSO batch rollout plan">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                SSO batch rollout plan
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2025 The authors
+
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
+      
+    
+  </body>
+</html>

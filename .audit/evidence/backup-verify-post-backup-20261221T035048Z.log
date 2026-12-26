@@ -1,0 +1,7 @@
+generated_utc=2026-12-21T03:51:00Z
+snapshot_expected=cfb2547f
+exit=1
+debconf: delaying package configuration, since apt-utils is not installed
+=== restic check ===
+using temporary cache in /tmp/restic-check-cache-1722403367
+Fatal: option sftp.args is not known

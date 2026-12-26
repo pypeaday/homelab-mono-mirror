@@ -1,0 +1,35 @@
+services:
+  dh-outreach-console:
+    image: git.paynepride.com/nic/dh-outreach-console:latest
+    container_name: dh-outreach-console
+    restart: unless-stopped
+    mem_limit: 128m
+    memswap_limit: 128m
+    networks:
+      - phantomlink
+    volumes:
+      - /tank/encrypted/docker/dh-outreach-console/data:/data
+      - /tank/encrypted/docker/dh-outreach-console/content:/app/content:ro
+      # reply-loop handoff written by dh-reply-consumer: suppressions.json
+      # (send gate fails closed on it) + intake.jsonl (/replies lane). Single
+      # dedicated dir, read-only; the secret-bearing console data dir is never
+      # shared back the other way.
+      - /tank/encrypted/docker/mailwatch/console-handoff:/reply-handoff:ro
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.dh-outreach-console.entrypoints: "websecure"
+      traefik.http.routers.dh-outreach-console.rule: "Host(`sendbench.paynepride.com`)"
+      traefik.http.routers.dh-outreach-console.tls.certresolver: letsencrypt
+      traefik.http.routers.dh-outreach-console.tls.domains[0].main: "paynepride.com"
+      traefik.http.routers.dh-outreach-console.tls.domains[0].sans: "*.paynepride.com"
+      traefik.http.services.dh-outreach-console.loadbalancer.server.port: "8791"
+      traefik.http.routers.dh-outreach-console.middlewares: "default-whitelist@file"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8791/healthz', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+networks:
+  phantomlink:
+    external: true

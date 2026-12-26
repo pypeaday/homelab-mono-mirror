@@ -1,0 +1,28 @@
+services:
+  web:
+    image: nginx:alpine
+    container_name: build-my-jungle-gym
+    restart: unless-stopped
+    mem_limit: 128m
+    memswap_limit: 128m
+    networks:
+      - phantomlink
+    volumes:
+      - /tank/encrypted/docker/build-my-jungle-gym/www:/usr/share/nginx/html:ro
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.jungle-gym.entrypoints: "websecure"
+      traefik.http.routers.jungle-gym.rule: "Host(`jungle-gym.paynepride.com`)"
+      traefik.http.routers.jungle-gym.tls.certresolver: letsencrypt
+      traefik.http.routers.jungle-gym.tls.domains[0].main: "paynepride.com"
+      traefik.http.routers.jungle-gym.tls.domains[0].sans: "*.paynepride.com"
+      traefik.http.services.jungle-gym.loadbalancer.server.port: "80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/ >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+networks:
+  phantomlink:
+    external: true

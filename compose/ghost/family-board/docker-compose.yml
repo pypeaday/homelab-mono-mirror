@@ -1,0 +1,31 @@
+services:
+  family-board:
+    image: "family-board:local"
+    container_name: "family-board"
+    environment:
+      TZ: "America/Chicago"
+      FB_TZ: "America/Chicago"
+      FB_DB: "/data/family_board.db"
+    env_file:
+      # FB_HA_URL, FB_CAL_URLS - secrets; local to deployer, gitignored
+      - .env
+    volumes:
+      - "/tank/encrypted/docker/family-board-zfs:/data:rw"
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: "256m"
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.family.rule: Host(`family.paynepride.com`)
+      traefik.http.routers.family.tls.certresolver: letsencrypt
+      traefik.http.routers.family.tls.domains[0].main: "paynepride.com"
+      traefik.http.routers.family.tls.domains[0].sans: "*.paynepride.com"
+      traefik.http.services.family.loadbalancer.server.port: "8321"
+    networks:
+      - phantomlink
+
+networks:
+  phantomlink:
+    external: true

@@ -1,0 +1,36 @@
+timestamp=2026-12-21T03:28:48Z
+new_password_bytes=97
+locks_before=0
+== rotate key ==
+ Container restic-docker-compose-backup-run-a8e1895dc0fe Creating 
+ Container restic-docker-compose-backup-run-a8e1895dc0fe Created 
+saved new key as <Key of root@restic-backup-runner, created on 2026-12-21 03:28:55.12571744 +0000 UTC m=+3.794461822>
+== verify new password before installing it ==
+ Container restic-docker-compose-backup-run-adafc6cf09a8 Creating 
+ Container restic-docker-compose-backup-run-adafc6cf09a8 Created 
+ID        Time                 Host                  Tags        Paths                                                                  Size
+---------------------------------------------------------------------------------------------------------------------------------------------------
+cb016477  2026-04-17 13:10:35  ubuntu-server                     /mnt/recover/home/nic/.bash_history                                    117.147 GiB
+                                                                 /mnt/recover/home/nic/.ssh
+                                                                 /mnt/recover/home/nic/.zsh_history
+                                                                 /mnt/recover/home/nic/dotfiles
+                                                                 /mnt/recover/home/nic/projects/personal/DigitalHarbor
+                                                                 /mnt/recover/home/nic/projects/personal/DigitalHarbor-markata
+                                                                 /mnt/recover/home/nic/projects/personal/DigitalHarbor-template
+                                                                 /mnt/recover/home/nic/projects/personal/ansible-nas
+                                                                 /mnt/recover/home/nic/projects/personal/ansible-playbooks
+                                                                 /mnt/recover/home/nic/projects/personal/homelab-argocd
+                                                                 /mnt/recover/home/nic/projects/personal/homelab-compose
+                                                                 /mnt/recover/home/nic/projects/personal/homelab-dev
+                                                                 /mnt/recover/home/nic/projects/personal/homelab-mono
+                                                                 /mnt/recover/home/nic/projects/personal/pype.dev
+                                                                 /mnt/recover/home/nic/projects/personal/pypeaday
+                                                                 /mnt/recover/home/nic/projects/personal/soonish
+                                                                 /mnt/recover/home/nic/projects/personal/soonish-sh
+                                                                 /mnt/recover/home/nic/projects/personal/stable-diffusion-webui-docker
+
+68b01a1d  2026-12-20 06:00:37  restic-backup-runner              /source                                                                384.088 GiB
+---------------------------------------------------------------------------------------------------------------------------------------------------
+Timestamps shown in UTC
+2 snapshots
+rotation_verify=ok

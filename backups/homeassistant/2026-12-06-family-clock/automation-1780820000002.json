@@ -1,0 +1,33 @@
+{
+  "id": "1780820000002",
+  "alias": "Family Clock - Mirror Kassia phone location",
+  "description": "Keeps the family-clock category synchronized with the companion-app person state. Runs periodically so restart or missed updates self-heal.",
+  "triggers": [
+    {
+      "platform": "state",
+      "entity_id": [
+        "person.kassia"
+      ]
+    },
+    {
+      "platform": "time_pattern",
+      "minutes": "/5"
+    },
+    {
+      "platform": "homeassistant",
+      "event": "start"
+    }
+  ],
+  "actions": [
+    {
+      "action": "input_select.select_option",
+      "target": {
+        "entity_id": "input_select.family_kassia_location"
+      },
+      "data": {
+        "option": "{% set s=states('person.kassia') %}{% if s == 'home' %}Home{% elif s in ['unknown','unavailable'] %}Mortal Peril{% elif s in ['School','Daycare','Activity','With Family','Errands','Work','Olivet'] %}{{ s }}{% else %}Away{% endif %}"
+      }
+    }
+  ],
+  "mode": "single"
+}

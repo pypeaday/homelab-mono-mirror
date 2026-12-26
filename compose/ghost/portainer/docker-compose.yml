@@ -1,0 +1,34 @@
+services:
+  portainer:
+    container_name: portainer
+    image: portainer/portainer-ce:sts
+    restart: unless-stopped
+    ports:
+      - "19000:9000"
+    volumes:
+      - "/tank/encrypted/docker/portainer/config:/data:rw"
+      - "/var/run/docker.sock:/var/run/docker.sock:ro"
+      - "/etc/timezone:/etc/timezone:ro"
+    environment:
+      - TZ=America/Chicago
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.portainer.rule: "Host(`portainer.paynepride.com`)"
+      traefik.http.routers.portainer.tls.certresolver: "letsencrypt"
+      traefik.http.routers.portainer.tls.domains[0].main: "paynepride.com"
+      traefik.http.routers.portainer.tls.domains[0].sans: "*.paynepride.com"
+      traefik.http.services.portainer.loadbalancer.server.port: "9000"
+      traefik.http.routers.portainer.middlewares: "authentik-forward@file"
+      traefik.http.routers.portainer-outpost.rule: "Host(`portainer.paynepride.com`) && PathPrefix(`/outpost.goauthentik.io/`)"
+      traefik.http.routers.portainer-outpost.tls.certresolver: letsencrypt
+      traefik.http.routers.portainer-outpost.service: "authentik-outpost@file"
+    networks:
+      - phantomlink
+    deploy:
+      resources:
+        limits:
+          memory: "1g"
+
+networks:
+  phantomlink:
+    external: true

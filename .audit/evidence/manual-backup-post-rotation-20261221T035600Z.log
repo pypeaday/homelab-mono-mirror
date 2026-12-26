@@ -1,0 +1,108 @@
+generated_utc=2026-12-21T03:53:27Z
+ActiveState=inactive
+SubState=dead
+Result=success
+ExecMainStatus=0
+== journal ==
+Dec 20 21:37:53 aurora systemd[3840]: Starting nas-backup.service - Run Restic backup to NAS using Docker Compose...
+Dec 20 21:37:53 aurora docker[2731308]:  Container restic-docker-compose-backup-run-ae351e9963d5 Creating
+Dec 20 21:37:53 aurora docker[2731308]:  Container restic-docker-compose-backup-run-ae351e9963d5 Created
+Dec 20 21:37:53 aurora docker[2731308]: --- Verifying backup source completeness ---
+Dec 20 21:37:53 aurora docker[2731308]: --- Backup source preflight OK (121 project dirs, 61 direct project .env files) ---
+Dec 20 21:37:53 aurora docker[2731308]: --- Starting backup for /home/nic ---
+Dec 20 21:37:53 aurora docker[2731308]: open repository
+Dec 20 21:37:54 aurora docker[2731308]: using parent snapshot 68b01a1d
+Dec 20 21:37:54 aurora docker[2731308]: load index files
+Dec 20 21:37:57 aurora docker[2731308]: start scan on [/source]
+Dec 20 21:37:57 aurora docker[2731308]: start backup on [/source]
+Dec 20 21:44:09 aurora docker[2731308]: scan finished in 374.784s: 6717707 files, 386.070 GiB
+Dec 20 21:48:06 aurora docker[2731308]: Files:       69061 new, 72542 changed, 6576133 unmodified
+Dec 20 21:48:06 aurora docker[2731308]: Dirs:         5740 new,  5839 changed, 576625 unmodified
+Dec 20 21:48:06 aurora docker[2731308]: Data Blobs:  45469 new
+Dec 20 21:48:06 aurora docker[2731308]: Tree Blobs:   9721 new
+Dec 20 21:48:06 aurora docker[2731308]: Added to the repository: 4.201 GiB (2.313 GiB stored)
+Dec 20 21:48:06 aurora docker[2731308]: processed 6717736 files, 386.070 GiB in 10:12
+Dec 20 21:48:06 aurora docker[2731308]: snapshot cfb2547f saved
+Dec 20 21:48:06 aurora docker[2731308]: --- Backup complete ---
+Dec 20 21:48:06 aurora docker[2731308]: --- Pruning old snapshots ---
+Dec 20 21:48:06 aurora docker[2731308]: (Policy: keep last 7 daily, 4 weekly, 6 monthly)
+Dec 20 21:48:08 aurora docker[2731308]: Applying Policy: keep 7 daily, 4 weekly, 6 monthly snapshots
+Dec 20 21:48:08 aurora docker[2731308]: keep 14 snapshots:
+Dec 20 21:48:08 aurora docker[2731308]: ID        Time                 Host                  Tags        Reasons                  Paths    Size
+Dec 20 21:48:08 aurora docker[2731308]: --------------------------------------------------------------------------------------------------------------
+Dec 20 21:48:08 aurora docker[2731308]: bb076aff  2025-07-11 05:00:01  restic-backup-runner              oldest monthly snapshot  /source  849.082 GiB
+Dec 20 21:48:08 aurora docker[2731308]: f97b08c0  2025-07-17 05:00:01  restic-backup-runner              monthly snapshot         /source  855.335 GiB
+Dec 20 21:48:08 aurora docker[2731308]: 4c2e3824  2026-04-21 12:59:44  restic-backup-runner              monthly snapshot         /source  5.778 GiB
+Dec 20 21:48:08 aurora docker[2731308]: fc4653e0  2026-10-31 05:00:21  restic-backup-runner              monthly snapshot         /source  300.950 GiB
+Dec 20 21:48:08 aurora docker[2731308]: 293c8a5c  2026-11-30 06:00:40  restic-backup-runner              monthly snapshot         /source  296.769 GiB
+Dec 20 21:48:08 aurora docker[2731308]: 6e58737d  2026-12-06 06:00:38  restic-backup-runner              weekly snapshot          /source  305.782 GiB
+Dec 20 21:48:08 aurora docker[2731308]: 0b405da3  2026-12-13 06:00:38  restic-backup-runner              weekly snapshot          /source  343.694 GiB
+Dec 20 21:48:08 aurora docker[2731308]: d1438df8  2026-12-15 06:00:37  restic-backup-runner              daily snapshot           /source  344.258 GiB
+Dec 20 21:48:08 aurora docker[2731308]: d627fb0d  2026-12-16 06:00:38  restic-backup-runner              daily snapshot           /source  345.259 GiB
+Dec 20 21:48:08 aurora docker[2731308]: 0b7f2ba1  2026-12-17 06:00:27  restic-backup-runner              daily snapshot           /source  345.817 GiB
+Dec 20 21:48:08 aurora docker[2731308]: cb93d02a  2026-12-18 06:00:38  restic-backup-runner              daily snapshot           /source  347.728 GiB
+Dec 20 21:48:08 aurora docker[2731308]: 315e58f3  2026-12-19 06:00:38  restic-backup-runner              daily snapshot           /source  381.193 GiB
+Dec 20 21:48:08 aurora docker[2731308]: 68b01a1d  2026-12-20 06:00:37  restic-backup-runner              daily snapshot           /source  384.088 GiB
+Dec 20 21:48:08 aurora docker[2731308]:                                                                  weekly snapshot
+Dec 20 21:48:08 aurora docker[2731308]: cfb2547f  2026-12-21 03:37:53  restic-backup-runner              daily snapshot           /source  386.070 GiB
+Dec 20 21:48:08 aurora docker[2731308]:                                                                  weekly snapshot
+Dec 20 21:48:08 aurora docker[2731308]:                                                                  monthly snapshot
+Dec 20 21:48:08 aurora docker[2731308]: --------------------------------------------------------------------------------------------------------------
+Dec 20 21:48:08 aurora docker[2731308]: Timestamps shown in UTC
+Dec 20 21:48:08 aurora docker[2731308]: 14 snapshots
+Dec 20 21:48:08 aurora docker[2731308]: remove 2 snapshots:
+Dec 20 21:48:08 aurora docker[2731308]: ID        Time                 Host                  Tags        Paths    Size
+Dec 20 21:48:08 aurora docker[2731308]: -------------------------------------------------------------------------------------
+Dec 20 21:48:08 aurora docker[2731308]: 667ada4f  2026-11-29 06:00:41  restic-backup-runner              /source  295.508 GiB
+Dec 20 21:48:08 aurora docker[2731308]: 1608c44b  2026-12-14 06:00:38  restic-backup-runner              /source  343.932 GiB
+Dec 20 21:48:08 aurora docker[2731308]: -------------------------------------------------------------------------------------
+Dec 20 21:48:08 aurora docker[2731308]: Timestamps shown in UTC
+Dec 20 21:48:08 aurora docker[2731308]: 2 snapshots
+Dec 20 21:48:08 aurora docker[2731308]: keep 1 snapshots:
+Dec 20 21:48:08 aurora docker[2731308]: ID        Time                 Host           Tags        Reasons           Paths                                                                  Size
+Dec 20 21:48:08 aurora docker[2731308]: --------------------------------------------------------------------------------------------------------------------------------------------------------------
+Dec 20 21:48:08 aurora docker[2731308]: cb016477  2026-04-17 13:10:35  ubuntu-server              daily snapshot    /mnt/recover/home/nic/.bash_history                                    117.147 GiB
+Dec 20 21:48:08 aurora docker[2731308]:                                                           weekly snapshot   /mnt/recover/home/nic/.ssh
+Dec 20 21:48:08 aurora docker[2731308]:                                                           monthly snapshot  /mnt/recover/home/nic/.zsh_history
+Dec 20 21:48:08 aurora docker[2731308]:                                                                             /mnt/recover/home/nic/dotfiles
+Dec 20 21:48:08 aurora docker[2731308]:                                                                             /mnt/recover/home/nic/projects/personal/DigitalHarbor
+Dec 20 21:48:08 aurora docker[2731308]:                                                                             /mnt/recover/home/nic/projects/personal/DigitalHarbor-markata
+Dec 20 21:48:08 aurora docker[2731308]:                                                                             /mnt/recover/home/nic/projects/personal/DigitalHarbor-template
+Dec 20 21:48:08 aurora docker[2731308]:                                                                             /mnt/recover/home/nic/projects/personal/ansible-nas
+Dec 20 21:48:08 aurora docker[2731308]:                                                                             /mnt/recover/home/nic/projects/personal/ansible-playbooks
+Dec 20 21:48:08 aurora docker[2731308]:                                                                             /mnt/recover/home/nic/projects/personal/homelab-argocd
+Dec 20 21:48:08 aurora docker[2731308]:                                                                             /mnt/recover/home/nic/projects/personal/homelab-compose
+Dec 20 21:48:08 aurora docker[2731308]:                                                                             /mnt/recover/home/nic/projects/personal/homelab-dev
+Dec 20 21:48:08 aurora docker[2731308]:                                                                             /mnt/recover/home/nic/projects/personal/homelab-mono
+Dec 20 21:48:08 aurora docker[2731308]:                                                                             /mnt/recover/home/nic/projects/personal/pype.dev
+Dec 20 21:48:08 aurora docker[2731308]:                                                                             /mnt/recover/home/nic/projects/personal/pypeaday
+Dec 20 21:48:08 aurora docker[2731308]:                                                                             /mnt/recover/home/nic/projects/personal/soonish
+Dec 20 21:48:08 aurora docker[2731308]:                                                                             /mnt/recover/home/nic/projects/personal/soonish-sh
+Dec 20 21:48:08 aurora docker[2731308]:                                                                             /mnt/recover/home/nic/projects/personal/stable-diffusion-webui-docker
+Dec 20 21:48:08 aurora docker[2731308]: --------------------------------------------------------------------------------------------------------------------------------------------------------------
+Dec 20 21:48:08 aurora docker[2731308]: Timestamps shown in UTC
+Dec 20 21:48:08 aurora docker[2731308]: 1 snapshots
+Dec 20 21:48:08 aurora docker[2731308]: [0:00] 100.00%  2 / 2 files deleted
+Dec 20 21:48:08 aurora docker[2731308]: 2 snapshots have been removed, running prune
+Dec 20 21:48:10 aurora docker[2731308]: loading all snapshots...
+Dec 20 21:48:10 aurora docker[2731308]: finding data that is still in use for 15 snapshots
+Dec 20 21:48:49 aurora docker[2731308]: [0:39] 100.00%  15 / 15 snapshots
+Dec 20 21:48:49 aurora docker[2731308]: searching used packs...
+Dec 20 21:48:57 aurora docker[2731308]: collecting packs for deletion and repacking
+Dec 20 21:48:58 aurora docker[2731308]: [0:01] 100.00%  51745 / 51745 packs processed
+Dec 20 21:49:00 aurora docker[2731308]: to repack:        723830 blobs / 834.419 MiB
+Dec 20 21:49:00 aurora docker[2731308]: this removes:       2644 blobs / 14.538 MiB
+Dec 20 21:49:00 aurora docker[2731308]: to delete:          8250 blobs / 693.998 MiB
+Dec 20 21:49:00 aurora docker[2731308]: total prune:       10894 blobs / 708.536 MiB
+Dec 20 21:49:00 aurora docker[2731308]: remaining:       4623452 blobs / 852.334 GiB
+Dec 20 21:49:00 aurora docker[2731308]: unused size after prune: 33.349 GiB (3.91% of remaining size)
+Dec 20 21:49:00 aurora docker[2731308]: repacking packs
+Dec 20 21:49:21 aurora docker[2731308]: [0:20] 100.00%  58 / 58 packs repacked
+Dec 20 21:49:24 aurora docker[2731308]: rebuilding index
+Dec 20 21:49:25 aurora docker[2731308]: [0:01] 100.00%  103 / 103 indexes processed
+Dec 20 21:49:25 aurora docker[2731308]: [0:00] 100.00%  38 / 38 old indexes deleted
+Dec 20 21:49:25 aurora docker[2731308]: removing 100 old packs
+Dec 20 21:49:31 aurora docker[2731308]: [0:06] 100.00%  100 / 100 files deleted
+Dec 20 21:49:31 aurora docker[2731308]: done
+Dec 20 21:49:31 aurora docker[2731308]: --- Backup and prune process finished successfully ---
+Dec 20 21:49:32 aurora systemd[3840]: Finished nas-backup.service - Run Restic backup to NAS using Docker Compose.

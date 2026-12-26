@@ -1,0 +1,56 @@
+services:
+  # Shared homelab mail sensor. Polls local IMAP (Proton Bridge loopback),
+  # emits immutable mailwatch.v1 events to /data/outbox/<tenant>.jsonl.
+  # network_mode: host is a documented exception — Bridge binds loopback only.
+  # No listeners, read-only vs the mailbox (BODY.PEEK), no cap additions.
+  mailwatch-core:
+    container_name: mailwatch-core
+    build: .
+    command: ["python3", "/app/mailwatch_core.py", "--config", "/etc/mailwatch/config.json"]
+    restart: unless-stopped
+    mem_limit: 512m
+    memswap_limit: 512m
+    network_mode: host
+    volumes:
+      - /tank/encrypted/docker/mailwatch/data:/data
+      - /tank/encrypted/docker/mailwatch/secrets:/secrets:ro
+      - /tank/encrypted/docker/mailwatch/config/mailwatch.json:/etc/mailwatch/config.json:ro
+    healthcheck:
+      # liveness + heartbeat freshness (5 min horizon covers backoff)
+      test: ["CMD", "python3", "-c", "import json,time; d=json.load(open('/data/heartbeat.json')); import datetime; assert time.time()-datetime.datetime.fromisoformat(d['ts'].replace('Z','+00:00')).timestamp() < 400"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  # DH tenant adapter. Consumes watcher events, correlates to console
+  # receipts, deterministic pre-classification, writes dh-reply-intake.v1
+  # + provisional suppression cache, notifies via Gotify.
+  dh-reply-consumer:
+    container_name: dh-reply-consumer
+    build: .
+    command: ["python3", "/app/dh_reply_consumer.py", "--config", "/etc/dh-reply-consumer/config.json"]
+    restart: unless-stopped
+    mem_limit: 512m
+    memswap_limit: 512m
+    networks:
+      - phantomlink
+    volumes:
+      # narrow mounts only — never the whole console data dir
+      - /tank/encrypted/docker/mailwatch/data/outbox:/watcher-outbox:ro
+      - /tank/encrypted/docker/dh-outreach-console/data/sent-log.jsonl:/receipts/sent-log.jsonl:ro
+      - /tank/encrypted/docker/dh-outreach-console/content/drafts:/drafts:ro
+      - /tank/encrypted/docker/mailwatch/consumer:/consumer
+      - /tank/encrypted/docker/mailwatch/console-handoff:/handoff
+      - /tank/encrypted/docker/mailwatch/secrets:/secrets:ro
+      - /tank/encrypted/docker/mailwatch/config/dh-consumer.json:/etc/dh-reply-consumer/config.json:ro
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import json,time,datetime; d=json.load(open('/consumer/heartbeat.json')); assert time.time()-datetime.datetime.fromisoformat(d['ts'].replace('Z','+00:00')).timestamp() < 300"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+networks:
+  phantomlink:
+    external: true

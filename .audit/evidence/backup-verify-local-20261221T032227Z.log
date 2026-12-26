@@ -1,0 +1,22 @@
+debconf: delaying package configuration, since apt-utils is not installed
+installing restic...
+=== restic check ===
+using temporary cache in /tmp/restic-check-cache-1049849221
+create exclusive lock for repository
+subprocess ssh: Warning: Permanently added '192.168.1.9' (ED25519) to the list of known hosts.
+load indexes
+check all packs
+check snapshots, trees and blobs
+[0:35] 100.00%  16 / 16 snapshots
+no errors were found
+check OK
+=== restore test (verified subset) ===
+restoring snapshot 68b01a1d of [/source] at 2026-12-20 06:00:37.984981183 +0000 UTC by root@restic-backup-runner to /tmp/restic-verify.jjcGkq
+Summary: Restored 28 / 19 files/dirs (30.038 KiB / 30.038 KiB) in 0:00
+verifying files in /tmp/restic-verify.jjcGkq
+finished verifying 17 files in /tmp/restic-verify.jjcGkq (took 4ms)
+restored 17 files (80K) in /tmp/restic-verify.jjcGkq
+=== snapshot freshness ===
+latest snapshot: 2026-12-20T06:00:37.984981183Z (0d ago)
+=== all good ===
+container_exit=0

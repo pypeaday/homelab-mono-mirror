@@ -1,0 +1,1462 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Docs for my homelab and all the things in it">
+      
+      
+        <meta name="author" content="Nic Payne">
+      
+      
+      
+      
+      
+        <link rel="prev" href="../golden-path/">
+      
+      
+        <link rel="next" href="../sso-options/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.8">
+    
+    
+      
+        <title>Home Assistant upgrade plan — 2025.8.3 → 2026.12.x - Homelab Mono</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.87aac699.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Homelab Mono" class="md-header__button md-logo" aria-label="Homelab Mono" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Homelab Mono
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Home Assistant upgrade plan — 2025.8.3 → 2026.12.x
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Homelab Mono" class="md-nav__button md-logo" aria-label="Homelab Mono" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Homelab Mono
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-rocket" viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Homelab Mono(repo)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../golden-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Golden path: new app in the homelab
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home Assistant upgrade plan — 2025.8.3 → 2026.12.x
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home Assistant upgrade plan — 2025.8.3 → 2026.12.x
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#instance-facts-live-recon" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Instance facts (live recon)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-big-three-functional-risks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The big three functional risks
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pre-upgrade-audit-checklist-greps-against-config-mostly-zero-risk" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pre-upgrade audit checklist (greps against config, mostly zero-risk)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#audit-results-completed-2026-12-22-config-pulled-live-via-generated-backup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Audit results — COMPLETED 2026-12-22 (config pulled live via generated backup)
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Audit results — COMPLETED 2026-12-22 (config pulled live via generated backup)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#clean-verified-zero-hits-no-action-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CLEAN — verified zero hits, no action needed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#minor-noted-not-blockers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        MINOR — noted, not blockers
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#removals-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        REMOVALS — status
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#original-removal-candidates-shrink-the-blast-radius-before-upgrading" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        (original) REMOVAL CANDIDATES — shrink the blast radius before upgrading
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#still-open-for-upgrade-day" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        STILL OPEN for upgrade day
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#upgrade-sequence-upgrade-day" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Upgrade sequence (upgrade day)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#after-the-upgrade-lands" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        After the upgrade lands
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sso-options/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Self-hosted SSO / IdP decision report
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sso-rollout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SSO batch rollout plan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../compose/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compose
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../dataops/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dataops
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../devops/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Devops
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../original-docs/" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-rocket" viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Original docs
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Original docs
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../original-docs/markdown/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>Markdown</title><path d="M22.27 19.385H1.73A1.73 1.73 0 0 1 0 17.655V6.345a1.73 1.73 0 0 1 1.73-1.73h20.54A1.73 1.73 0 0 1 24 6.345v11.308a1.73 1.73 0 0 1-1.73 1.731zM5.769 15.923v-4.5l2.308 2.885 2.307-2.885v4.5h2.308V8.078h-2.308l-2.307 2.885-2.308-2.885H3.46v7.847zM21.232 12h-2.309V8.077h-2.307V12h-2.308l3.461 4.039z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Markdown in 5min
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../platform/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Platform
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_10">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Platform
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform/instructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Stuff
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Runbooks
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_11">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Runbooks
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runbooks/aurora-restic-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Restore aurora's home directory
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runbooks/power-maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Power &amp; Maintenance Runbook
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#instance-facts-live-recon" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Instance facts (live recon)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-big-three-functional-risks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The big three functional risks
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pre-upgrade-audit-checklist-greps-against-config-mostly-zero-risk" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pre-upgrade audit checklist (greps against config, mostly zero-risk)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#audit-results-completed-2026-12-22-config-pulled-live-via-generated-backup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Audit results — COMPLETED 2026-12-22 (config pulled live via generated backup)
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Audit results — COMPLETED 2026-12-22 (config pulled live via generated backup)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#clean-verified-zero-hits-no-action-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CLEAN — verified zero hits, no action needed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#minor-noted-not-blockers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        MINOR — noted, not blockers
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#removals-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        REMOVALS — status
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#original-removal-candidates-shrink-the-blast-radius-before-upgrading" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        (original) REMOVAL CANDIDATES — shrink the blast radius before upgrading
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#still-open-for-upgrade-day" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        STILL OPEN for upgrade day
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#upgrade-sequence-upgrade-day" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Upgrade sequence (upgrade day)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#after-the-upgrade-lands" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        After the upgrade lands
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="home-assistant-upgrade-plan-202583-202612x">Home Assistant upgrade plan — 2025.8.3 → 2026.12.x<a class="headerlink" href="#home-assistant-upgrade-plan-202583-202612x" title="Permanent link">&para;</a></h1>
+<p>Compiled 2026-12-22 from a full breaking-change scan of all 16 intervening releases
+(2025.9 → 2026.12) filtered against the live instance inventory, plus live-system recon.
+Target: <strong>2026.12.2 or later</strong> (2026.12.2 patches critical orjson JSON vulnerabilities —
+relevant because this instance is internet-exposed).</p>
+<h2 id="instance-facts-live-recon">Instance facts (live recon)<a class="headerlink" href="#instance-facts-live-recon" title="Permanent link">&para;</a></h2>
+<ul>
+<li>HAOS VM on ghost (libvirt, <code>haos_ova-8.2.qcow2</code> at <code>/tank/encrypted/vms/homeassistant/</code>),
+  HAOS <strong>8.2</strong>, supervisor <strong>2025.08.3</strong>, core <strong>2025.8.3</strong></li>
+<li>Rollback mechanics confirmed: nic has zfs <code>snapshot</code>/<code>rollback</code> delegation on tank and
+  <code>virsh</code> access — pre-upgrade zfs snapshot of the VM disk is unprivileged</li>
+<li>Update channel is capped: OS offers only 8.2→8.5, core/supervisor show no updates at all.
+  Old supervisor filters what it doesn't understand → upgrade needs the <code>ha</code> CLI
+  (Terminal &amp; SSH addon is installed but not listening on :22; Studio Code Server addon
+  also installed). Access path must be established before upgrade day</li>
+<li>Long-lived token does NOT reach <code>/api/hassio/</code> — addon/supervisor ops need CLI/console</li>
+<li>Addons ("Apps"): tailscale, mosquitto broker, terminal-ssh, studio-code-server,
+  node-red (19.0.2!), glances — each needs its own update pass</li>
+<li>HACS custom components: frigate integration <strong>v5.11.0</strong> (v5.15.7 pending),
+  ui-lovelace-minimalist <strong>v1.3.10</strong> (v1.5.10 pending — fragile across frontend jumps),
+  advanced-camera-card, dracula theme</li>
+<li>Frigate server itself is 0.14.1 (latest 0.18.4) — server upgrade is OUT of scope here,
+  but integration-version compat with the old server must be verified before bumping it</li>
+<li><code>http</code> yaml has <code>use_x_forwarded_for</code> + <code>trusted_proxies: [192.168.1.9]</code> for traefik —
+  MUST survive the 2026.8 yaml→UI migration (verify, see below)</li>
+</ul>
+<h2 id="the-big-three-functional-risks">The big three functional risks<a class="headerlink" href="#the-big-three-functional-risks" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Presence/zone semantics — Family Clock blast radius</strong></li>
+<li>2025.11: person/device_tracker states report zone <em>friendly names</em>, not object IDs
+     (<code>School</code> not <code>kids_school</code>). Family Clock automations 1780820000001/2 must be audited.</li>
+<li>2026.7: a person can now count in multiple zones at once; tracker state = smallest
+     containing zone (not nearest-center); person entities no longer report home lat/long
+     from scanner presence; new <code>in_zones</code> attribute. Zone-count/person-state logic review.</li>
+<li>Combined: the Family Clock needs a post-upgrade verification pass and likely edits.</li>
+<li><strong>2026.3 light color_temp</strong> — mireds fully removed from <code>light.turn_on</code> and state attrs.
+   Grep automations/scripts/templates/dashboards for <code>color_temp</code>, <code>min_mireds</code>, <code>max_mireds</code>,
+   convert to <code>color_temp_kelvin</code> etc. Hits all ZHA lights.</li>
+<li><strong>2026.11 auth network check</strong> — on non-local addresses (explicitly including tailscale
+   100.64.0.0/10) scheme/host/port must match what HA sees or login fails "Invalid client id".
+   Traefik-fronted domain access is fine (trusted proxies); direct tailscale-IP access may break.</li>
+</ol>
+<h2 id="pre-upgrade-audit-checklist-greps-against-config-mostly-zero-risk">Pre-upgrade audit checklist (greps against config, mostly zero-risk)<a class="headerlink" href="#pre-upgrade-audit-checklist-greps-against-config-mostly-zero-risk" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>color_temp</code>/<code>min_mireds</code>/<code>max_mireds</code> in automations, scripts, templates, dashboards → kelvin (2026.3)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Legacy per-platform <code>template:</code> syntax (<code>sensor:</code> platform-keys style) — removed in 2026.6; migrate to modern <code>template:</code> syntax FIRST</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> person/device_tracker state comparisons against zone object IDs (2025.11) — Family Clock automations especially</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>target: label:</code> in automations — config/diagnostic entities now included (2025.10)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> ZHA cover attrs <code>target_lift_position</code>/<code>target_tilt_position</code> — removed (2025.10)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> webhook triggers <code>local_only</code> must be literal boolean (2026.5)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>hassio.*</code> actions in automations now raise — add <code>continue_on_error: true</code> where relied on (2026.5)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> manual MQTT yaml <code>object_id</code> → <code>default_entity_id</code> (2026.4); MQTT entities needing device links need <code>unique_id</code> (2026.11)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> yaml state conditions using <code>for:</code> + attribute/list/other-entity combos — now invalid (2026.10)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> sun/calendar yaml triggers with <code>offset</code> but no <code>offset_type</code> — sign semantics flip (2026.11)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> alert card <code>color:</code> → <code>alert_color:</code> in dashboards (2026.11)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> legacy <code>platform: telegram</code> notify yaml — removed (2026.11) [confirm-only, probably unused]</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>issues()</code> template usage — now returns active only (2025.12)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> non-normalized usernames (uppercase/spaces) — normalize if repaired (2026.10)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> go2rtc debug UI needs user/pass if enabled (2025.12)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Wall tablets/kiosk devices: frontend needs Chrome 67+/Safari 15.4+/Firefox 98+ (2026.11) — CHECK the actual wall hardware</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Node-RED: inventory active flows (recon item — which automations live there vs HA?)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> frigate integration v5.15.x compat with frigate server 0.14.1 — check BEFORE bumping;
+      2026.12 makes old config-flow string-type returns TypeError, so too-old is also bad</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Backup encryption key — confirm saved (backup settings surface it now)</li>
+</ul>
+<h2 id="audit-results-completed-2026-12-22-config-pulled-live-via-generated-backup">Audit results — COMPLETED 2026-12-22 (config pulled live via generated backup)<a class="headerlink" href="#audit-results-completed-2026-12-22-config-pulled-live-via-generated-backup" title="Permanent link">&para;</a></h2>
+<p>Method: generated a config+addons backup through the websocket API, downloaded, extracted,
+greped everything. Artifact: backup <code>pre-upgrade-audit</code> (30MB, no database) also left on
+the host as an extra restore point.</p>
+<h3 id="clean-verified-zero-hits-no-action-needed">CLEAN — verified zero hits, no action needed<a class="headerlink" href="#clean-verified-zero-hits-no-action-needed" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>color_temp</code>/mireds: zero occurrences in all 19 automations, scripts, and all dashboards</li>
+<li>Legacy template syntax: none anywhere</li>
+<li><code>target: label:</code>, ZHA cover attrs, webhook <code>local_only</code>, <code>hassio.*</code> actions, <code>issues()</code>,
+  telegram platforms, <code>persistent_notification</code> triggers, yaml sun offsets, alert cards,
+  yaml state-condition <code>for:</code> combos: all zero hits</li>
+<li>MQTT: zero yaml entities (fully discovery-based via mosquitto addon) — object_id/unique_id
+  items are n/a</li>
+<li>Usernames <code>nic</code>/<code>kassia</code> already lowercase-normalized (2026.10 clean) AND match authentik
+  usernames exactly — ideal for post-upgrade OIDC linking</li>
+<li>configuration.yaml is 32 lines total — no mqtt/recorder/zha custom sections</li>
+</ul>
+<h3 id="minor-noted-not-blockers">MINOR — noted, not blockers<a class="headerlink" href="#minor-noted-not-blockers" title="Permanent link">&para;</a></h3>
+<ul>
+<li>3 automations read <code>friendly_name</code> in templates (zigbee battery/digest, cameras-offline) —
+  soft deprecation path in 2026.11; works through the jump, review after</li>
+<li><code>notify</code> yaml uses legacy group platform — not flagged in scans but watch repairs post-upgrade</li>
+<li>Zone reality: only TWO zones exist (home, olivet, 100m each, no overlap). Family Clock's
+  category states (School/Daycare/etc) mostly can't trigger today — pre-existing quirk, not
+  upgrade risk. Clock mirror logic is defensive (unknown→Mortal Peril, else→Away) and already
+  compares friendly names — compatible with BOTH the 2025.11 and 2026.7 changes as written</li>
+<li>kassia's phone notify service is commented out in the <code>all_phones</code> group — pre-existing</li>
+</ul>
+<h3 id="removals-status">REMOVALS — status<a class="headerlink" href="#removals-status" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Node-RED: REMOVED 2026-12-22</strong> (was already state=error, zero flows) via supervisor websocket</li>
+<li>UI Lovelace Minimalist + Advanced Camera Card: LEFT IN PLACE — verified fully inert (minimalist never even configured as an integration; camera card only in resources, no dashboard usage). They're js-file dead weight, can't affect the backend upgrade; uninstall post-upgrade or leave</li>
+<li>original notes below:</li>
+</ul>
+<h3 id="original-removal-candidates-shrink-the-blast-radius-before-upgrading">(original) REMOVAL CANDIDATES — shrink the blast radius before upgrading<a class="headerlink" href="#original-removal-candidates-shrink-the-blast-radius-before-upgrading" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Node-RED addon: ZERO flows</strong> — completely unused, don't upgrade it, remove it</li>
+<li><strong>UI Lovelace Minimalist</strong>: installed but not referenced in ANY dashboard — remove</li>
+<li><strong>Advanced Camera Card</strong>: installed but only <code>custom:frigate-card</code> is actually used
+  (one admin-only cameras dashboard) — remove</li>
+<li>alerts.yaml and scenes.yaml both empty — dead includes</li>
+<li>Net custom-component surface after cleanup: frigate integration + frigate card + theme only</li>
+</ul>
+<h3 id="still-open-for-upgrade-day">STILL OPEN for upgrade day<a class="headerlink" href="#still-open-for-upgrade-day" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> frigate integration version compat with server 0.14.1 — check BEFORE bumping integration</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> CLI access path ESTABLISHED 2026-12-22: Terminal&amp;SSH addon now publishes sshd on 192.168.1.70:22 with key auth. Key: <code>~/.local/share/devin/ha-upgrade-key</code> (aurora), password in <code>ha-ssh-addon-password</code> same dir. Verified: <code>ssh -i key root@192.168.1.70</code> → working <code>ha</code> CLI (core/os/supervisor info all answer). Gotcha: the addon hard-requires a non-empty password in options or it enters state=error with empty logs. Also: OS is actually 8.4 per <code>ha os info</code> (entity said 8.2).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> wall tablet browser versions (2026.11 frontend minimums)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> kassia headsup: first post-upgrade app open may re-auth (token refresh should carry, verify)</li>
+</ul>
+<h2 id="upgrade-sequence-upgrade-day">Upgrade sequence (upgrade day)<a class="headerlink" href="#upgrade-sequence-upgrade-day" title="Permanent link">&para;</a></h2>
+<p>Order matters — the stale supervisor is why nothing is offered:</p>
+<ol>
+<li>Establish CLI access: configure/start Terminal &amp; SSH addon or use <code>virsh console homeassistant</code></li>
+<li><strong>Snapshots</strong>: zfs snapshot <code>tank/encrypted/vms/homeassistant</code> + HA full backup via UI/CLI;
+   copy the backup OFF the VM (or confirm the zfs snap covers rollback fully — it does)</li>
+<li>Pre-upgrade audits above applied or waived</li>
+<li>Update HACS components first (frigate integration — subject to server-compat check —
+   ui-lovelace-minimalist, camera card)</li>
+<li><code>ha supervisor update</code> → <code>ha os update</code> (may step: 8.2→8.5 offered; then later versions
+   should appear; keep stepping to current) → <code>ha core update</code> to 2026.12.2+</li>
+<li>Expect LONG first boot: recorder schema-51 migration (2025.11, corrected in 2025.11.2 —
+   jumping straight past it gets the fixed version) plus 16 months of chained migrations</li>
+<li>Update addons: mosquitto, tailscale, terminal-ssh, vscode, node-red (19→20 breaking for
+   NR itself — check flow compat), glances</li>
+<li>Post-upgrade verification:</li>
+<li><code>http</code> yaml→UI import: confirm <code>trusted_proxies</code> + <code>use_x_forwarded_for</code> landed in
+     Settings→web server BEFORE removing yaml (2026.8) — proxy access depends on it</li>
+<li>zigbee mesh: lights/locks/switches respond; ZHA group entities moved off coordinator
+     device (2026.11); multi-output devices split into child devices (2026.12)</li>
+<li>Family Clock: all four hands correct, schedule automations fire</li>
+<li>presence: nic/kassia phone trackers reporting, zone logic sane</li>
+<li>frigate: camera entities live, alerts fire</li>
+<li>dashboards render (minimalist survives?), mobile apps connect, kiosk tablets load</li>
+<li>automations: check for repairs/validation errors in Settings→Repairs</li>
+<li>HACS → Marketplace migration carried everything over (2026.11)</li>
+<li>Rollback if wedged: <code>ha os</code> / core downgrade is NOT clean — rollback = zfs snapshot
+   revert with VM off (<code>virsh destroy</code>, zfs rollback, start). Decide the abort window
+   up front: if core won't boot or zigbee is dead after 30-60 min of triage, revert.</li>
+</ol>
+<h2 id="after-the-upgrade-lands">After the upgrade lands<a class="headerlink" href="#after-the-upgrade-lands" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Then batch 6 proper: hass-oidc-auth v1.4.0 (needs HA ≥ 2025.11) — the SSO wiring this
+  upgrade unblocks. Linking via temporary <code>automatic_user_linking</code> + exact username match.</li>
+<li>Re-baseline homeassistant section of AGENTS.md (version, addon names, Marketplace)</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../golden-path/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Golden path: new app in the homelab">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Golden path: new app in the homelab
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../sso-options/" class="md-footer__link md-footer__link--next" aria-label="Next: Self-hosted SSO &#x2f; IdP decision report">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Self-hosted SSO / IdP decision report
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2025 The authors
+
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
+      
+    
+  </body>
+</html>

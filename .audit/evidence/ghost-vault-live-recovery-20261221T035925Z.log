@@ -1,0 +1,11 @@
+generated_utc=2026-12-21T03:59:25Z
+== extracted recovery files ==
+ghost-id_rsa mode=600 size=2602
+ghost-vault-id_rsa mode=600 size=2602
+restic-password mode=600 size=97
+zfs-tank.key mode=600 size=32
+== initial vault state ==
+mounted	no
+keystatus	unavailable
+== copy key and mount ==
+cannot mount '/tank/encrypted/nas/nic-home': failed to create mountpoint: Permission denied
