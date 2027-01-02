@@ -1,0 +1,44 @@
+services:
+  app:
+    image: git.paynepride.com/nic/meal-planner:latest
+    container_name: meal-planner
+    environment:
+      TZ: "America/Chicago"
+      MEAL_PLANNER_DATABASE_URL: "sqlite:////data/meal-planner.db"
+      FRONTEND_DIST: "/app/frontend/dist"
+      GOTIFY_URL: "http://gotify:80"
+      GOTIFY_TOKEN: "${GOTIFY_TOKEN:-}"
+    volumes:
+      - /tank/encrypted/docker/meal-planner-zfs:/data
+    networks:
+      - phantomlink
+    restart: unless-stopped
+    mem_limit: 512m
+    memswap_limit: 512m
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.meal-planner.rule: "Host(`meals.paynepride.com`)"
+      traefik.http.routers.meal-planner.entrypoints: websecure
+      traefik.http.routers.meal-planner.tls.certresolver: letsencrypt
+      traefik.http.routers.meal-planner.tls.domains[0].main: "paynepride.com"
+      traefik.http.routers.meal-planner.tls.domains[0].sans: "*.paynepride.com"
+      traefik.http.routers.meal-planner.middlewares: "authentik-forward@file"
+      traefik.http.services.meal-planner.loadbalancer.server.port: "8000"
+      # route the outpost endpoints on the app domain to the authentik outpost;
+      # longer rule wins over the app router automatically
+      traefik.http.routers.meal-planner-outpost.rule: "Host(`meals.paynepride.com`) && PathPrefix(`/outpost.goauthentik.io/`)"
+      traefik.http.routers.meal-planner-outpost.entrypoints: websecure
+      traefik.http.routers.meal-planner-outpost.tls.certresolver: letsencrypt
+      traefik.http.routers.meal-planner-outpost.tls.domains[0].main: "paynepride.com"
+      traefik.http.routers.meal-planner-outpost.tls.domains[0].sans: "*.paynepride.com"
+      traefik.http.routers.meal-planner-outpost.service: "authentik-outpost@file"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+networks:
+  phantomlink:
+    external: true

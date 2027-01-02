@@ -1,0 +1,120 @@
+services:
+  postgresql:
+    image: docker.io/library/postgres:16-alpine
+    restart: unless-stopped
+    mem_limit: 512m
+    memswap_limit: 512m
+    env_file:
+      - .env
+    environment:
+      POSTGRES_DB: ${PG_DB:-authentik}
+      POSTGRES_PASSWORD: ${PG_PASS:?database password required}
+      POSTGRES_USER: ${PG_USER:-authentik}
+    healthcheck:
+      interval: 30s
+      retries: 5
+      start_period: 20s
+      test:
+        - CMD-SHELL
+        - pg_isready -d $${POSTGRES_DB} -U $${POSTGRES_USER}
+      timeout: 5s
+    volumes:
+      - /tank/encrypted/docker/authentik-zfs/database:/var/lib/postgresql/data
+    networks:
+      - phantomlink
+
+  server:
+    image: ${AUTHENTIK_IMAGE:-ghcr.io/goauthentik/server}:${AUTHENTIK_TAG:-2026.11.1}
+    restart: unless-stopped
+    mem_limit: 2g
+    memswap_limit: 2g
+    command: server
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      AUTHENTIK_POSTGRESQL__HOST: postgresql
+      AUTHENTIK_POSTGRESQL__NAME: ${PG_DB:-authentik}
+      AUTHENTIK_POSTGRESQL__PASSWORD: ${PG_PASS}
+      AUTHENTIK_POSTGRESQL__USER: ${PG_USER:-authentik}
+      AUTHENTIK_SECRET_KEY: ${AUTHENTIK_SECRET_KEY:?secret key required}
+      AUTHENTIK_WEB__BASE_URL: https://auth.paynepride.com
+    # host port needed as a stable forward-auth target for traefik later
+    # (host-networked traefik can't resolve container names)
+    ports:
+      - 9009:9000
+    shm_size: 512mb
+    volumes:
+      - /tank/encrypted/docker/authentik-zfs/data:/data
+      - /tank/encrypted/docker/authentik-zfs/custom-templates:/templates
+    networks:
+      - phantomlink
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.authentik.rule: "Host(`auth.paynepride.com`)"
+      traefik.http.routers.authentik.entrypoints: websecure
+      traefik.http.routers.authentik.tls.certresolver: letsencrypt
+      traefik.http.routers.authentik.tls.domains[0].main: "paynepride.com"
+      traefik.http.routers.authentik.tls.domains[0].sans: "*.paynepride.com"
+      traefik.http.services.authentik.loadbalancer.server.port: 9000
+
+  worker:
+    image: ${AUTHENTIK_IMAGE:-ghcr.io/goauthentik/server}:${AUTHENTIK_TAG:-2026.11.1}
+    restart: unless-stopped
+    mem_limit: 1g
+    memswap_limit: 1g
+    command: worker
+    user: root
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      AUTHENTIK_POSTGRESQL__HOST: postgresql
+      AUTHENTIK_POSTGRESQL__NAME: ${PG_DB:-authentik}
+      AUTHENTIK_POSTGRESQL__PASSWORD: ${PG_PASS}
+      AUTHENTIK_POSTGRESQL__USER: ${PG_USER:-authentik}
+      AUTHENTIK_SECRET_KEY: ${AUTHENTIK_SECRET_KEY:?secret key required}
+      AUTHENTIK_WEB__BASE_URL: https://auth.paynepride.com
+    shm_size: 512mb
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /tank/encrypted/docker/authentik-zfs/data:/data
+      - /tank/encrypted/docker/authentik-zfs/certs:/certs
+      - /tank/encrypted/docker/authentik-zfs/custom-templates:/templates
+    networks:
+      - phantomlink
+
+  # throwaway forward-auth test target (test-sso.paynepride.com) — also serves
+  # as a permanent canary: if you can log into this, the forward-auth chain works
+  whoami:
+    image: docker.io/traefik/whoami:latest
+    restart: unless-stopped
+    mem_limit: 64m
+    memswap_limit: 64m
+    networks:
+      - phantomlink
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.test-sso.rule: "Host(`test-sso.paynepride.com`)"
+      traefik.http.routers.test-sso.entrypoints: websecure
+      traefik.http.routers.test-sso.tls.certresolver: letsencrypt
+      traefik.http.routers.test-sso.tls.domains[0].main: "paynepride.com"
+      traefik.http.routers.test-sso.tls.domains[0].sans: "*.paynepride.com"
+      traefik.http.routers.test-sso.middlewares: "authentik-forward@file"
+      traefik.http.services.test-sso.loadbalancer.server.port: 80
+      # route the outpost endpoints on the app domain to the authentik outpost;
+      # longer rule wins over the app router automatically
+      traefik.http.routers.test-sso-outpost.rule: "Host(`test-sso.paynepride.com`) && PathPrefix(`/outpost.goauthentik.io/`)"
+      traefik.http.routers.test-sso-outpost.entrypoints: websecure
+      traefik.http.routers.test-sso-outpost.tls.certresolver: letsencrypt
+      traefik.http.routers.test-sso-outpost.tls.domains[0].main: "paynepride.com"
+      traefik.http.routers.test-sso-outpost.tls.domains[0].sans: "*.paynepride.com"
+      traefik.http.routers.test-sso-outpost.service: "authentik-outpost@file"
+
+networks:
+  phantomlink:
+    external: true

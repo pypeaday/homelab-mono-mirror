@@ -1,0 +1,9 @@
+generated_utc=2026-12-21T04:03:11Z
+scope=rows written in this run after the 2026-12-21T03:21:36Z start row
+transcript_source=live Devin sessions.db session nostalgic-party plus saved conversation summaries
+finding_1=rows 27-30 used log-time evidence filenames; superseded by later audit row with correct artifact names
+finding_2=the first checksum negative-test harness did not alter the checksum; superseded and invalid artifact removed
+finding_3=the Debian restic-package harness tested the wrong restic version; recorded in a later row
+finding_4=vault mount could not be proven without sudo; two failed approaches are logged and cleanup state verified
+finding_5=cloud/offsite replication intentionally left open because it creates billable resources and credentials
+secret_scan=no private-key markers or recovery-note secret blocks found in .audit

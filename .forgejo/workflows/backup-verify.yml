@@ -1,0 +1,47 @@
+name: Backup Verify
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 13 * * *"   # daily verified subset restore, morning CT
+
+jobs:
+  verify:
+    runs-on: docker
+    env:
+      # Full restores are manual-only until they have a dedicated large scratch target.
+      RESTORE_TARGET: /ci-verify
+      MAX_STALE_HOURS: "24"
+      NOTIFY_SUCCESS: "0"
+      GOTIFY_URL: "http://192.168.1.9:2346/message"
+      GOTIFY_TOKEN: ${{ secrets.GOTIFY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install deps
+        run: |
+          apt-get update -qq && apt-get install -y -qq curl bzip2 openssh-client python3
+
+      - name: Write credentials from secrets
+        env:
+          RESTIC_PASSWORD: ${{ secrets.RESTIC_PASSWORD }}
+          RESTIC_SSH_KEY: ${{ secrets.RESTIC_SSH_KEY }}
+        run: |
+          umask 077
+          echo -n "$RESTIC_PASSWORD" > /tmp/.restic-password
+          echo "$RESTIC_SSH_KEY" > /tmp/.restic-key
+          chmod 600 /tmp/.restic-key
+
+      - name: Verify backup (check + restore + freshness)
+        env:
+          RESTIC_PASSWORD_FILE: /tmp/.restic-password
+          RESTIC_KEY: /tmp/.restic-key
+        run: scripts/backup-verify.sh
+
+      - name: Notify on failure
+        if: failure()
+        run: |
+          curl -sf -X POST "$GOTIFY_URL?token=$GOTIFY_TOKEN" \
+            -F "title=backup-verify FAILED" \
+            -F "message=restic check or restore-test failed - see $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions" \
+            -F "priority=8" || true

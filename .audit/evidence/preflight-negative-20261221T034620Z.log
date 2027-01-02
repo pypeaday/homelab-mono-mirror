@@ -1,0 +1,6 @@
+ Container restic-docker-compose-backup-run-d7646da061cf Creating 
+ Container restic-docker-compose-backup-run-d7646da061cf Created 
+--- Verifying backup source completeness ---
+FATAL: required backup source directory missing: /source/.ssh
+
+exit=1

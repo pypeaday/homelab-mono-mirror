@@ -1,0 +1,18 @@
+{
+  "digest_rules": [
+    "Sanoid warning",
+    "Disk temperature high",
+    "Sanoid snapshots monitor",
+    "Sanoid CRITICAL",
+    "Host memory pressure (>90% used)"
+  ],
+  "digest_on_refire": [
+    "Host swap thrashing (sustained pswp rate)",
+    "DH \u2014 Site probe STALE"
+  ],
+  "suppress_rules": [],
+  "suppress_severities": [
+    "info"
+  ],
+  "critical_bypass": true
+}

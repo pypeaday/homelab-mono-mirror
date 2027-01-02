@@ -1,0 +1,12 @@
+generated_utc=2026-12-21T03:56:31Z
+exit=1
+=== restic check ===
+fake check ok
+check OK
+=== restore test (verified subset) ===
+fake restore ok
+restored 5 files (20K) in /tmp/restic-verify.m7vsHV
+=== snapshot freshness ===
+latest snapshot: 2026-12-20T02:56:31Z (25h old; limit 24h)
+FAIL: backup stale
+freshness_negative_test=passed

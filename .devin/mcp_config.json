@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "homeassistant": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote@0.16.7",
+        "http://100.92.64.94:8123/mcp_server/sse",
+        "--header-file",
+        "/home/nic/.local/share/devin/homeassistant-mcp-headers",
+        "--allow-http"
+      ]
+    }
+  }
+}

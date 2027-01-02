@@ -1,0 +1,1259 @@
+{
+  "home": {
+    "views": [
+      {
+        "title": "Overview",
+        "path": "overview",
+        "type": "sections",
+        "max_columns": 3,
+        "sections": [
+          {
+            "type": "grid",
+            "title": "Needs attention",
+            "cards": [
+              {
+                "type": "entities",
+                "title": "Safety",
+                "show_header_toggle": false,
+                "state_color": true,
+                "entities": [
+                  {
+                    "entity": "binary_sensor.water_sensor_01_moisture",
+                    "name": "Water leak",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "binary_sensor.dm_gun_safe_opening",
+                    "name": "Gun safe",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "binary_sensor.garage_door_sensor_opening",
+                    "name": "Garage door",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "binary_sensor.door_monitor_03_opening",
+                    "name": "Front door",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "binary_sensor.door_monitor_04_opening_3",
+                    "name": "Kitchen door",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "binary_sensor.door_monitor_02_opening",
+                    "name": "Playroom door",
+                    "secondary_info": "last-updated"
+                  }
+                ]
+              },
+              {
+                "type": "entities",
+                "title": "Camera activity",
+                "show_header_toggle": false,
+                "state_color": true,
+                "entities": [
+                  {
+                    "entity": "binary_sensor.close_enough_to_house_person_occupancy",
+                    "name": "Person close to house",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "binary_sensor.driveway_car_occupancy",
+                    "name": "Car in driveway",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "sensor.front_door_person_active_count",
+                    "name": "Front door people active",
+                    "secondary_info": "none"
+                  },
+                  {
+                    "entity": "sensor.front_door_car_active_count",
+                    "name": "Front door cars active",
+                    "secondary_info": "none"
+                  },
+                  {
+                    "entity": "sensor.girls_room_person_active_count",
+                    "name": "Girls room people active",
+                    "secondary_info": "none"
+                  },
+                  {
+                    "entity": "sensor.playroom_person_active_count",
+                    "name": "Playroom people active",
+                    "secondary_info": "none"
+                  }
+                ]
+              },
+              {
+                "type": "entities",
+                "title": "Lowest batteries",
+                "show_header_toggle": false,
+                "state_color": true,
+                "entities": [
+                  {
+                    "entity": "sensor.temp_and_humidity_02_battery_2",
+                    "name": "Outdoor temp sensor",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "sensor.temp_and_humidity_01_battery",
+                    "name": "Basement/freezer temp sensor",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "sensor.motion_detector_01_battery",
+                    "name": "Basement motion",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "sensor.water_sensor_01_battery",
+                    "name": "Water sensor",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "sensor.garage_door_sensor_battery",
+                    "name": "Garage door",
+                    "secondary_info": "last-updated"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "grid",
+            "title": "Climate",
+            "cards": [
+              {
+                "type": "grid",
+                "cards": [
+                  {
+                    "type": "tile",
+                    "entity": "sensor.temp_and_humidity_02_temperature_2",
+                    "name": "Outside"
+                  },
+                  {
+                    "type": "tile",
+                    "entity": "sensor.temp_and_humidity_02_humidity_2",
+                    "name": "Outside humidity"
+                  },
+                  {
+                    "type": "tile",
+                    "entity": "sensor.temp_and_humidity_01_temperature",
+                    "name": "Basement"
+                  },
+                  {
+                    "type": "tile",
+                    "entity": "sensor.temp_and_humidity_01_humidity",
+                    "name": "Basement humidity"
+                  }
+                ]
+              },
+              {
+                "type": "history-graph",
+                "title": "Temperature and humidity \u2014 24h",
+                "hours_to_show": 24,
+                "entities": [
+                  {
+                    "entity": "sensor.temp_and_humidity_02_temperature_2",
+                    "name": "Outside temp"
+                  },
+                  {
+                    "entity": "sensor.temp_and_humidity_02_humidity_2",
+                    "name": "Outside humidity"
+                  },
+                  {
+                    "entity": "sensor.temp_and_humidity_01_temperature",
+                    "name": "Basement temp"
+                  },
+                  {
+                    "entity": "sensor.temp_and_humidity_01_humidity",
+                    "name": "Basement humidity"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "grid",
+            "title": "Power and controls",
+            "cards": [
+              {
+                "type": "entities",
+                "title": "Deep freezer power",
+                "show_header_toggle": false,
+                "state_color": true,
+                "entities": [
+                  {
+                    "entity": "sensor.smart_plug_02_power_2",
+                    "name": "Power",
+                    "secondary_info": "none"
+                  },
+                  {
+                    "entity": "sensor.smart_plug_02_current_2",
+                    "name": "Current",
+                    "secondary_info": "none"
+                  },
+                  {
+                    "entity": "sensor.smart_plug_02_voltage_2",
+                    "name": "Voltage",
+                    "secondary_info": "none"
+                  },
+                  {
+                    "entity": "switch.smart_plug_02_switch_2",
+                    "name": "Plug",
+                    "secondary_info": "last-updated"
+                  }
+                ]
+              },
+              {
+                "type": "entities",
+                "title": "Smart plugs",
+                "show_header_toggle": false,
+                "state_color": true,
+                "entities": [
+                  {
+                    "entity": "switch.smart_plug_01_switch",
+                    "name": "Smart Plug 01",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "sensor.smart_plug_01_power",
+                    "name": "Plug 01 power",
+                    "secondary_info": "none"
+                  },
+                  {
+                    "entity": "switch.smart_plug_05_switch",
+                    "name": "Smart Plug 05",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "switch.smart_plug_06_switch_2",
+                    "name": "Smart Plug 06",
+                    "secondary_info": "last-updated"
+                  }
+                ]
+              },
+              {
+                "type": "entities",
+                "title": "Household",
+                "show_header_toggle": false,
+                "state_color": true,
+                "entities": [
+                  {
+                    "entity": "person.nicholas",
+                    "name": "Nic",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "person.kassia",
+                    "name": "Kassia",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "sun.sun",
+                    "name": "Sun",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "weather.openweathermap",
+                    "name": "Weather",
+                    "secondary_info": "last-updated"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Sensor health",
+        "path": "sensor-health",
+        "type": "sections",
+        "max_columns": 3,
+        "icon": "mdi:heart-pulse",
+        "sections": [
+          {
+            "type": "grid",
+            "title": "Battery confidence",
+            "cards": [
+              {
+                "type": "entities",
+                "title": "Zigbee batteries",
+                "show_header_toggle": false,
+                "state_color": true,
+                "entities": [
+                  {
+                    "entity": "sensor.temp_and_humidity_02_battery_2",
+                    "name": "Outdoor temp sensor",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "sensor.temp_and_humidity_01_battery",
+                    "name": "Basement/freezer temp sensor",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "sensor.motion_detector_01_battery",
+                    "name": "Basement motion",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "sensor.water_sensor_01_battery",
+                    "name": "Water sensor",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "sensor.garage_door_sensor_battery",
+                    "name": "Garage door",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "sensor.door_monitor_02_battery",
+                    "name": "Playroom door",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "sensor.door_monitor_03_battery",
+                    "name": "Front door",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "sensor.door_monitor_04_battery_2",
+                    "name": "Kitchen door",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "sensor.dm_gun_safe_battery",
+                    "name": "Gun safe",
+                    "secondary_info": "last-updated"
+                  }
+                ]
+              },
+              {
+                "type": "history-graph",
+                "title": "Battery trend \u2014 7 days",
+                "hours_to_show": 168,
+                "entities": [
+                  {
+                    "entity": "sensor.temp_and_humidity_02_battery_2",
+                    "name": "Outdoor temp"
+                  },
+                  {
+                    "entity": "sensor.temp_and_humidity_01_battery",
+                    "name": "Basement temp"
+                  },
+                  {
+                    "entity": "sensor.garage_door_sensor_battery",
+                    "name": "Garage door"
+                  },
+                  {
+                    "entity": "sensor.motion_detector_01_battery",
+                    "name": "Motion"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "grid",
+            "title": "Freshness",
+            "cards": [
+              {
+                "type": "entities",
+                "title": "Sensor values and last update",
+                "show_header_toggle": false,
+                "state_color": true,
+                "entities": [
+                  {
+                    "entity": "sensor.temp_and_humidity_01_temperature",
+                    "name": "Basement/freezer temperature",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "sensor.temp_and_humidity_01_humidity",
+                    "name": "Basement/freezer humidity",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "sensor.temp_and_humidity_02_temperature_2",
+                    "name": "Outdoor temperature",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "sensor.temp_and_humidity_02_humidity_2",
+                    "name": "Outdoor humidity",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "binary_sensor.motion_detector_01_motion",
+                    "name": "Basement motion",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "binary_sensor.human_presence_detector_01_occupancy",
+                    "name": "Office presence",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "binary_sensor.water_sensor_01_moisture",
+                    "name": "Water sensor",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "binary_sensor.garage_door_sensor_opening",
+                    "name": "Garage door",
+                    "secondary_info": "last-updated"
+                  }
+                ]
+              },
+              {
+                "type": "entities",
+                "title": "Presence configuration",
+                "show_header_toggle": false,
+                "state_color": true,
+                "entities": [
+                  {
+                    "entity": "select.human_presence_detector_01_detection_sensitivity",
+                    "name": "Presence sensitivity",
+                    "secondary_info": "none"
+                  },
+                  {
+                    "entity": "number.human_presence_detector_01_presence_detection_timeout",
+                    "name": "Presence timeout",
+                    "secondary_info": "none"
+                  },
+                  {
+                    "entity": "sensor.human_presence_detector_01_last_illumination_state",
+                    "name": "Office illumination",
+                    "secondary_info": "none"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "grid",
+            "title": "Repairs",
+            "cards": [
+              {
+                "type": "entities",
+                "title": "Firmware state",
+                "show_header_toggle": false,
+                "state_color": true,
+                "entities": [
+                  {
+                    "entity": "update.temp_and_humidity_01_firmware",
+                    "name": "Basement/freezer sensor firmware",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "update.temp_and_humidity_02_firmware_2",
+                    "name": "Outdoor sensor firmware",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "update.motion_detector_01_firmware",
+                    "name": "Motion sensor firmware",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "update.water_sensor_01_firmware",
+                    "name": "Water sensor firmware",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "update.garage_door_sensor_firmware",
+                    "name": "Garage sensor firmware",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "update.door_monitor_02_firmware",
+                    "name": "Playroom door firmware",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "update.door_monitor_03_firmware",
+                    "name": "Front door firmware",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "update.door_monitor_04_firmware_2",
+                    "name": "Kitchen door firmware",
+                    "secondary_info": "last-updated"
+                  }
+                ]
+              },
+              {
+                "type": "entities",
+                "title": "Known unavailable / physical check",
+                "show_header_toggle": false,
+                "state_color": true,
+                "entities": [
+                  {
+                    "entity": "binary_sensor.dm_gun_safe_opening",
+                    "name": "Gun safe sensor",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "sensor.dm_gun_safe_battery",
+                    "name": "Gun safe battery",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "switch.smart_plug_06_switch_2",
+                    "name": "Smart Plug 06",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "binary_sensor.door_monitor_02_opening_2",
+                    "name": "Duplicate playroom door entity",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "binary_sensor.door_monitor_03_opening_2",
+                    "name": "Duplicate front door entity",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "binary_sensor.door_monitor_04_opening_4",
+                    "name": "Duplicate kitchen door entity",
+                    "secondary_info": "last-updated"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Cameras",
+        "path": "cameras",
+        "type": "sections",
+        "max_columns": 3,
+        "icon": "mdi:cctv",
+        "sections": [
+          {
+            "type": "grid",
+            "title": "Live and alerts",
+            "cards": [
+              {
+                "type": "grid",
+                "cards": [
+                  {
+                    "type": "picture-entity",
+                    "entity": "camera.front_door",
+                    "camera_view": "auto",
+                    "show_name": true,
+                    "show_state": true,
+                    "name": "Front Door"
+                  },
+                  {
+                    "type": "picture-entity",
+                    "entity": "camera.girls_room",
+                    "camera_view": "auto",
+                    "show_name": true,
+                    "show_state": true,
+                    "name": "Girls Room"
+                  },
+                  {
+                    "type": "picture-entity",
+                    "entity": "camera.playroom",
+                    "camera_view": "auto",
+                    "show_name": true,
+                    "show_state": true,
+                    "name": "Playroom"
+                  },
+                  {
+                    "type": "picture-entity",
+                    "entity": "camera.girls_closet",
+                    "camera_view": "auto",
+                    "show_name": true,
+                    "show_state": true,
+                    "name": "Girls Closet"
+                  }
+                ]
+              },
+              {
+                "type": "entities",
+                "title": "Alert automations",
+                "show_header_toggle": false,
+                "state_color": true,
+                "entities": [
+                  {
+                    "entity": "automation.frigate_notifications_0_12_0_2",
+                    "name": "Front door alerts",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "automation.girls_moving_at_night",
+                    "name": "Girls night motion",
+                    "secondary_info": "last-updated"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "grid",
+            "title": "Detections",
+            "cards": [
+              {
+                "type": "entities",
+                "title": "High-signal zones",
+                "show_header_toggle": false,
+                "state_color": true,
+                "entities": [
+                  {
+                    "entity": "binary_sensor.close_enough_to_house_person_occupancy",
+                    "name": "Person close to house",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "binary_sensor.driveway_car_occupancy",
+                    "name": "Car in driveway",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "sensor.front_door_person_active_count",
+                    "name": "Front door people active",
+                    "secondary_info": "none"
+                  },
+                  {
+                    "entity": "sensor.front_door_car_active_count",
+                    "name": "Front door cars active",
+                    "secondary_info": "none"
+                  },
+                  {
+                    "entity": "sensor.girls_room_person_active_count",
+                    "name": "Girls room people active",
+                    "secondary_info": "none"
+                  },
+                  {
+                    "entity": "sensor.playroom_person_active_count",
+                    "name": "Playroom people active",
+                    "secondary_info": "none"
+                  }
+                ]
+              },
+              {
+                "type": "entities",
+                "title": "Latest object snapshots",
+                "show_header_toggle": false,
+                "state_color": true,
+                "entities": [
+                  {
+                    "entity": "image.front_door_person",
+                    "name": "Front door person",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "image.front_door_car",
+                    "name": "Front door car",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "image.girls_room_person",
+                    "name": "Girls room person",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "image.girls_room_cat",
+                    "name": "Girls room cat",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "image.playroom_person",
+                    "name": "Playroom person",
+                    "secondary_info": "last-updated"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "grid",
+            "title": "Camera controls",
+            "cards": [
+              {
+                "type": "entities",
+                "title": "Front door",
+                "show_header_toggle": false,
+                "state_color": true,
+                "entities": [
+                  {
+                    "entity": "switch.front_door_detect",
+                    "name": "Detect",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "switch.front_door_motion",
+                    "name": "Motion",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "switch.front_door_recordings",
+                    "name": "Recordings",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "switch.front_door_snapshots",
+                    "name": "Snapshots",
+                    "secondary_info": "last-updated"
+                  }
+                ]
+              },
+              {
+                "type": "entities",
+                "title": "Other cameras",
+                "show_header_toggle": false,
+                "state_color": true,
+                "entities": [
+                  {
+                    "entity": "switch.girls_room_detect",
+                    "name": "Girls room detect",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "switch.playroom_detect",
+                    "name": "Playroom detect",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "switch.girls_closet_detect",
+                    "name": "Closet detect",
+                    "secondary_info": "last-updated"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Weather",
+        "path": "weather",
+        "icon": "mdi:weather-cloudy",
+        "cards": [
+          {
+            "type": "weather-forecast",
+            "entity": "weather.openweathermap",
+            "show_forecast": true
+          },
+          {
+            "type": "entities",
+            "title": "Weather details",
+            "show_header_toggle": false,
+            "state_color": true,
+            "entities": [
+              {
+                "entity": "sensor.openweathermap_temperature",
+                "name": "Temperature",
+                "secondary_info": "none"
+              },
+              {
+                "entity": "sensor.openweathermap_feels_like_temperature",
+                "name": "Feels like",
+                "secondary_info": "none"
+              },
+              {
+                "entity": "sensor.openweathermap_humidity",
+                "name": "Humidity",
+                "secondary_info": "none"
+              },
+              {
+                "entity": "sensor.openweathermap_pressure",
+                "name": "Pressure",
+                "secondary_info": "none"
+              },
+              {
+                "entity": "sensor.openweathermap_wind_speed",
+                "name": "Wind",
+                "secondary_info": "none"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "System",
+        "path": "system",
+        "icon": "mdi:server",
+        "type": "sections",
+        "max_columns": 3,
+        "sections": [
+          {
+            "type": "grid",
+            "title": "Server",
+            "cards": [
+              {
+                "type": "entities",
+                "title": "Host health",
+                "show_header_toggle": false,
+                "state_color": true,
+                "entities": [
+                  {
+                    "entity": "sensor.paynepride_com_composite_temperature",
+                    "name": "CPU composite",
+                    "secondary_info": "none"
+                  },
+                  {
+                    "entity": "sensor.glances_tctl_temperature",
+                    "name": "Tctl",
+                    "secondary_info": "none"
+                  },
+                  {
+                    "entity": "sensor.glances_edge_temperature",
+                    "name": "Edge",
+                    "secondary_info": "none"
+                  },
+                  {
+                    "entity": "sensor.paynepride_com_amd_gpu_gpu_amd0_temperature",
+                    "name": "GPU",
+                    "secondary_info": "none"
+                  },
+                  {
+                    "entity": "sensor.local_ip",
+                    "name": "HA local IP",
+                    "secondary_info": "none"
+                  }
+                ]
+              },
+              {
+                "type": "entities",
+                "title": "Storage and compute",
+                "show_header_toggle": false,
+                "state_color": true,
+                "entities": [
+                  {
+                    "entity": "sensor.paynepride_com_memory_use_percent",
+                    "name": "Memory use",
+                    "secondary_info": "none"
+                  },
+                  {
+                    "entity": "sensor.paynepride_com_cpu_use_percent",
+                    "name": "CPU use",
+                    "secondary_info": "none"
+                  },
+                  {
+                    "entity": "sensor.paynepride_com_rootfs_use_percent",
+                    "name": "Root filesystem",
+                    "secondary_info": "none"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "grid",
+            "title": "Updates",
+            "cards": [
+              {
+                "type": "entities",
+                "title": "Important updates",
+                "show_header_toggle": false,
+                "state_color": true,
+                "entities": [
+                  {
+                    "entity": "update.frigate_server",
+                    "name": "Frigate server",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "update.home_assistant_core_update",
+                    "name": "HA core",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "update.home_assistant_operating_system_update",
+                    "name": "HA OS",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "update.advanced_camera_card_update",
+                    "name": "Camera card",
+                    "secondary_info": "last-updated"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cameras": {
+    "views": [
+      {
+        "title": "Live",
+        "path": "live",
+        "type": "panel",
+        "icon": "mdi:cctv",
+        "cards": [
+          {
+            "type": "custom:frigate-card",
+            "camera_entity": "camera.front_door",
+            "frigate_camera_name": "birdseye",
+            "live_provider": "go2rtc",
+            "view_default": "live",
+            "dimensions": {},
+            "controls": {
+              "nextprev": "thumbnails"
+            },
+            "menu_mode": "below",
+            "menu_buttons": {
+              "live": true,
+              "snapshots": true,
+              "clips": true,
+              "frigate": true,
+              "frigate_ui": true,
+              "fullscreen": true
+            },
+            "elements": [],
+            "live_preload": false,
+            "cameras": [
+              {
+                "camera_entity": "camera.front_door",
+                "live_provider": "go2rtc"
+              },
+              {
+                "camera_entity": "camera.girls_closet"
+              },
+              {
+                "camera_entity": "camera.girls_room"
+              },
+              {
+                "camera_entity": "camera.playroom"
+              }
+            ],
+            "view": {
+              "default": "live",
+              "dark_mode": "on",
+              "camera_select": "live"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Events",
+        "path": "events",
+        "type": "sections",
+        "max_columns": 3,
+        "icon": "mdi:alert-circle-outline",
+        "sections": [
+          {
+            "type": "grid",
+            "title": "Latest captures",
+            "cards": [
+              {
+                "type": "grid",
+                "columns": 2,
+                "cards": [
+                  {
+                    "type": "picture-entity",
+                    "entity": "image.front_door_person",
+                    "camera_view": "auto",
+                    "show_name": true,
+                    "show_state": true,
+                    "name": "Front person"
+                  },
+                  {
+                    "type": "picture-entity",
+                    "entity": "image.front_door_car",
+                    "camera_view": "auto",
+                    "show_name": true,
+                    "show_state": true,
+                    "name": "Front car"
+                  },
+                  {
+                    "type": "picture-entity",
+                    "entity": "image.girls_room_person",
+                    "camera_view": "auto",
+                    "show_name": true,
+                    "show_state": true,
+                    "name": "Girls person"
+                  },
+                  {
+                    "type": "picture-entity",
+                    "entity": "image.girls_room_cat",
+                    "camera_view": "auto",
+                    "show_name": true,
+                    "show_state": true,
+                    "name": "Girls cat"
+                  },
+                  {
+                    "type": "picture-entity",
+                    "entity": "image.playroom_person",
+                    "camera_view": "auto",
+                    "show_name": true,
+                    "show_state": true,
+                    "name": "Playroom person"
+                  },
+                  {
+                    "type": "picture-entity",
+                    "entity": "image.girls_closet_person",
+                    "camera_view": "auto",
+                    "show_name": true,
+                    "show_state": true,
+                    "name": "Closet person"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "grid",
+            "title": "Current activity",
+            "cards": [
+              {
+                "type": "entities",
+                "title": "High-signal zones",
+                "show_header_toggle": false,
+                "state_color": true,
+                "entities": [
+                  {
+                    "entity": "binary_sensor.close_enough_to_house_person_occupancy",
+                    "name": "Person close to house",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "binary_sensor.driveway_car_occupancy",
+                    "name": "Car in driveway",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "binary_sensor.street_car_occupancy",
+                    "name": "Car on street",
+                    "secondary_info": "last-updated"
+                  }
+                ]
+              },
+              {
+                "type": "entities",
+                "title": "Active counts",
+                "show_header_toggle": false,
+                "state_color": true,
+                "entities": [
+                  {
+                    "entity": "sensor.front_door_person_active_count",
+                    "name": "Front person",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "sensor.front_door_car_active_count",
+                    "name": "Front car",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "sensor.girls_room_person_active_count",
+                    "name": "Girls person",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "sensor.girls_room_cat_active_count",
+                    "name": "Girls cat",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "sensor.playroom_person_active_count",
+                    "name": "Playroom person",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "sensor.girls_closet_person_active_count",
+                    "name": "Closet person",
+                    "secondary_info": "last-updated"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "grid",
+            "title": "Alert tuning",
+            "cards": [
+              {
+                "type": "entities",
+                "title": "Automations",
+                "show_header_toggle": false,
+                "state_color": true,
+                "entities": [
+                  {
+                    "entity": "automation.frigate_notifications_0_12_0_2",
+                    "name": "Front door alerts",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "automation.girls_moving_at_night",
+                    "name": "Girls night motion",
+                    "secondary_info": "last-updated"
+                  }
+                ]
+              },
+              {
+                "type": "entities",
+                "title": "Front door controls",
+                "show_header_toggle": false,
+                "state_color": true,
+                "entities": [
+                  {
+                    "entity": "switch.front_door_detect",
+                    "name": "Detect",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "switch.front_door_motion",
+                    "name": "Motion",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "switch.front_door_recordings",
+                    "name": "Recordings",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "switch.front_door_snapshots",
+                    "name": "Snapshots",
+                    "secondary_info": "last-updated"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Zones",
+        "path": "zones",
+        "type": "sections",
+        "max_columns": 2,
+        "icon": "mdi:map-marker-radius",
+        "sections": [
+          {
+            "type": "grid",
+            "title": "Front door zones",
+            "cards": [
+              {
+                "type": "entities",
+                "title": "Zone occupancy",
+                "show_header_toggle": false,
+                "state_color": true,
+                "entities": [
+                  {
+                    "entity": "binary_sensor.close_enough_to_house_person_occupancy",
+                    "name": "Close person",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "binary_sensor.close_enough_to_house_all_occupancy",
+                    "name": "Close anything",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "binary_sensor.driveway_car_occupancy",
+                    "name": "Driveway car",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "binary_sensor.driveway_all_occupancy",
+                    "name": "Driveway anything",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "binary_sensor.street_car_occupancy",
+                    "name": "Street car",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "binary_sensor.street_all_occupancy",
+                    "name": "Street anything",
+                    "secondary_info": "last-updated"
+                  }
+                ]
+              },
+              {
+                "type": "entities",
+                "title": "Zone counts",
+                "show_header_toggle": false,
+                "state_color": true,
+                "entities": [
+                  {
+                    "entity": "sensor.close_enough_to_house_person_count",
+                    "name": "Close person total",
+                    "secondary_info": "none"
+                  },
+                  {
+                    "entity": "sensor.driveway_car_count",
+                    "name": "Driveway car total",
+                    "secondary_info": "none"
+                  },
+                  {
+                    "entity": "sensor.street_car_count",
+                    "name": "Street car total",
+                    "secondary_info": "none"
+                  },
+                  {
+                    "entity": "sensor.front_door_person_count",
+                    "name": "Front person total",
+                    "secondary_info": "none"
+                  },
+                  {
+                    "entity": "sensor.front_door_car_count",
+                    "name": "Front car total",
+                    "secondary_info": "none"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "grid",
+            "title": "Frigate health",
+            "cards": [
+              {
+                "type": "entities",
+                "title": "Frigate status",
+                "show_header_toggle": false,
+                "state_color": true,
+                "entities": [
+                  {
+                    "entity": "update.frigate_server",
+                    "name": "Frigate server update",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "update.frigate_update",
+                    "name": "Frigate integration update",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "camera.front_door",
+                    "name": "Front Door",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "camera.girls_room",
+                    "name": "Girls Room",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "camera.playroom",
+                    "name": "Playroom",
+                    "secondary_info": "last-updated"
+                  },
+                  {
+                    "entity": "camera.girls_closet",
+                    "name": "Girls Closet",
+                    "secondary_info": "last-updated"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

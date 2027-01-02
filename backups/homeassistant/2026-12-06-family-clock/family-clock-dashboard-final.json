@@ -1,0 +1,1364 @@
+{
+  "title": "Family Clock",
+  "views": [
+    {
+      "title": "Clock",
+      "path": "clock",
+      "icon": "mdi:clock-outline",
+      "cards": [
+        {
+          "type": "markdown",
+          "content": "**Categorical whereabouts** — the clock shows *where someone is meant to be*, not exact GPS. Adult hands mirror their phone locations automatically. Kid hands can be manual or driven by the school schedule controls below."
+        },
+        {
+          "type": "picture-elements",
+          "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20600%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22bg%22%20cx%3D%2250%25%22%20cy%3D%2245%25%22%20r%3D%2265%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23344155%22%2F%3E%3Cstop%20offset%3D%2272%25%22%20stop-color%3D%22%23182230%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230b1119%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22300%22%20r%3D%22294%22%20fill%3D%22url(%23bg)%22%20stroke%3D%22%23b08d57%22%20stroke-width%3D%2212%22%2F%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22300%22%20r%3D%22254%22%20fill%3D%22none%22%20stroke%3D%22%2334495e%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%224%208%22%2F%3E%3Cline%20x1%3D%22300.0%22%20y1%3D%2236.0%22%20x2%3D%22300.0%22%20y2%3D%2218.0%22%20stroke%3D%22%23d7c49a%22%20stroke-width%3D%224%22%2F%3E%3Cline%20x1%3D%22328.6%22%20y1%3D%2227.5%22%20x2%3D%22329.5%22%20y2%3D%2219.5%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22357.0%22%20y1%3D%2232.0%22%20x2%3D%22358.6%22%20y2%3D%2224.2%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22384.7%22%20y1%3D%2239.4%22%20x2%3D%22387.1%22%20y2%3D%2231.8%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22411.4%22%20y1%3D%2249.7%22%20x2%3D%22414.7%22%20y2%3D%2242.4%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22432.0%22%20y1%3D%2271.4%22%20x2%3D%22441.0%22%20y2%3D%2255.8%22%20stroke%3D%22%23d7c49a%22%20stroke-width%3D%224%22%2F%3E%3Cline%20x1%3D%22461.1%22%20y1%3D%2278.3%22%20x2%3D%22465.8%22%20y2%3D%2271.9%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22483.3%22%20y1%3D%2296.4%22%20x2%3D%22488.7%22%20y2%3D%2290.4%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22503.6%22%20y1%3D%22116.7%22%20x2%3D%22509.6%22%20y2%3D%22111.3%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22521.7%22%20y1%3D%22138.9%22%20x2%3D%22528.1%22%20y2%3D%22134.2%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22528.6%22%20y1%3D%22168.0%22%20x2%3D%22544.2%22%20y2%3D%22159.0%22%20stroke%3D%22%23d7c49a%22%20stroke-width%3D%224%22%2F%3E%3Cline%20x1%3D%22550.3%22%20y1%3D%22188.6%22%20x2%3D%22557.6%22%20y2%3D%22185.3%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22560.6%22%20y1%3D%22215.3%22%20x2%3D%22568.2%22%20y2%3D%22212.9%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22568.0%22%20y1%3D%22243.0%22%20x2%3D%22575.8%22%20y2%3D%22241.4%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22572.5%22%20y1%3D%22271.4%22%20x2%3D%22580.5%22%20y2%3D%22270.5%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22564.0%22%20y1%3D%22300.0%22%20x2%3D%22582.0%22%20y2%3D%22300.0%22%20stroke%3D%22%23d7c49a%22%20stroke-width%3D%224%22%2F%3E%3Cline%20x1%3D%22572.5%22%20y1%3D%22328.6%22%20x2%3D%22580.5%22%20y2%3D%22329.5%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22568.0%22%20y1%3D%22357.0%22%20x2%3D%22575.8%22%20y2%3D%22358.6%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22560.6%22%20y1%3D%22384.7%22%20x2%3D%22568.2%22%20y2%3D%22387.1%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22550.3%22%20y1%3D%22411.4%22%20x2%3D%22557.6%22%20y2%3D%22414.7%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22528.6%22%20y1%3D%22432.0%22%20x2%3D%22544.2%22%20y2%3D%22441.0%22%20stroke%3D%22%23d7c49a%22%20stroke-width%3D%224%22%2F%3E%3Cline%20x1%3D%22521.7%22%20y1%3D%22461.1%22%20x2%3D%22528.1%22%20y2%3D%22465.8%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22503.6%22%20y1%3D%22483.3%22%20x2%3D%22509.6%22%20y2%3D%22488.7%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22483.3%22%20y1%3D%22503.6%22%20x2%3D%22488.7%22%20y2%3D%22509.6%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22461.1%22%20y1%3D%22521.7%22%20x2%3D%22465.8%22%20y2%3D%22528.1%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22432.0%22%20y1%3D%22528.6%22%20x2%3D%22441.0%22%20y2%3D%22544.2%22%20stroke%3D%22%23d7c49a%22%20stroke-width%3D%224%22%2F%3E%3Cline%20x1%3D%22411.4%22%20y1%3D%22550.3%22%20x2%3D%22414.7%22%20y2%3D%22557.6%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22384.7%22%20y1%3D%22560.6%22%20x2%3D%22387.1%22%20y2%3D%22568.2%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22357.0%22%20y1%3D%22568.0%22%20x2%3D%22358.6%22%20y2%3D%22575.8%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22328.6%22%20y1%3D%22572.5%22%20x2%3D%22329.5%22%20y2%3D%22580.5%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22300.0%22%20y1%3D%22564.0%22%20x2%3D%22300.0%22%20y2%3D%22582.0%22%20stroke%3D%22%23d7c49a%22%20stroke-width%3D%224%22%2F%3E%3Cline%20x1%3D%22271.4%22%20y1%3D%22572.5%22%20x2%3D%22270.5%22%20y2%3D%22580.5%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22243.0%22%20y1%3D%22568.0%22%20x2%3D%22241.4%22%20y2%3D%22575.8%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22215.3%22%20y1%3D%22560.6%22%20x2%3D%22212.9%22%20y2%3D%22568.2%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22188.6%22%20y1%3D%22550.3%22%20x2%3D%22185.3%22%20y2%3D%22557.6%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22168.0%22%20y1%3D%22528.6%22%20x2%3D%22159.0%22%20y2%3D%22544.2%22%20stroke%3D%22%23d7c49a%22%20stroke-width%3D%224%22%2F%3E%3Cline%20x1%3D%22138.9%22%20y1%3D%22521.7%22%20x2%3D%22134.2%22%20y2%3D%22528.1%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22116.7%22%20y1%3D%22503.6%22%20x2%3D%22111.3%22%20y2%3D%22509.6%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%2296.4%22%20y1%3D%22483.3%22%20x2%3D%2290.4%22%20y2%3D%22488.7%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%2278.3%22%20y1%3D%22461.1%22%20x2%3D%2271.9%22%20y2%3D%22465.8%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%2271.4%22%20y1%3D%22432.0%22%20x2%3D%2255.8%22%20y2%3D%22441.0%22%20stroke%3D%22%23d7c49a%22%20stroke-width%3D%224%22%2F%3E%3Cline%20x1%3D%2249.7%22%20y1%3D%22411.4%22%20x2%3D%2242.4%22%20y2%3D%22414.7%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%2239.4%22%20y1%3D%22384.7%22%20x2%3D%2231.8%22%20y2%3D%22387.1%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%2232.0%22%20y1%3D%22357.0%22%20x2%3D%2224.2%22%20y2%3D%22358.6%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%2227.5%22%20y1%3D%22328.6%22%20x2%3D%2219.5%22%20y2%3D%22329.5%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%2236.0%22%20y1%3D%22300.0%22%20x2%3D%2218.0%22%20y2%3D%22300.0%22%20stroke%3D%22%23d7c49a%22%20stroke-width%3D%224%22%2F%3E%3Cline%20x1%3D%2227.5%22%20y1%3D%22271.4%22%20x2%3D%2219.5%22%20y2%3D%22270.5%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%2232.0%22%20y1%3D%22243.0%22%20x2%3D%2224.2%22%20y2%3D%22241.4%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%2239.4%22%20y1%3D%22215.3%22%20x2%3D%2231.8%22%20y2%3D%22212.9%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%2249.7%22%20y1%3D%22188.6%22%20x2%3D%2242.4%22%20y2%3D%22185.3%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%2271.4%22%20y1%3D%22168.0%22%20x2%3D%2255.8%22%20y2%3D%22159.0%22%20stroke%3D%22%23d7c49a%22%20stroke-width%3D%224%22%2F%3E%3Cline%20x1%3D%2278.3%22%20y1%3D%22138.9%22%20x2%3D%2271.9%22%20y2%3D%22134.2%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%2296.4%22%20y1%3D%22116.7%22%20x2%3D%2290.4%22%20y2%3D%22111.3%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22116.7%22%20y1%3D%2296.4%22%20x2%3D%22111.3%22%20y2%3D%2290.4%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22138.9%22%20y1%3D%2278.3%22%20x2%3D%22134.2%22%20y2%3D%2271.9%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22168.0%22%20y1%3D%2271.4%22%20x2%3D%22159.0%22%20y2%3D%2255.8%22%20stroke%3D%22%23d7c49a%22%20stroke-width%3D%224%22%2F%3E%3Cline%20x1%3D%22188.6%22%20y1%3D%2249.7%22%20x2%3D%22185.3%22%20y2%3D%2242.4%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22215.3%22%20y1%3D%2239.4%22%20x2%3D%22212.9%22%20y2%3D%2231.8%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22243.0%22%20y1%3D%2232.0%22%20x2%3D%22241.4%22%20y2%3D%2224.2%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22271.4%22%20y1%3D%2227.5%22%20x2%3D%22270.5%22%20y2%3D%2219.5%22%20stroke%3D%22%236f7f92%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%2286%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20fill%3D%22%237bc47f%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EHOME%3C%2Ftext%3E%3Ctext%20x%3D%22435%22%20y%3D%22142%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20fill%3D%22%2364b5f6%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3ESCHOOL%3C%2Ftext%3E%3Ctext%20x%3D%22474%22%20y%3D%22300%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20fill%3D%22%23ba68c8%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EACTIVITY%3C%2Ftext%3E%3Ctext%20x%3D%22435%22%20y%3D%22458%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20fill%3D%22%2390caf9%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EWORK%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22514%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20fill%3D%22%234db6ac%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EOLIVET%3C%2Ftext%3E%3Ctext%20x%3D%22165%22%20y%3D%22458%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20fill%3D%22%23ffb74d%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EAWAY%3C%2Ftext%3E%3Ctext%20x%3D%22126%22%20y%3D%22300%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20fill%3D%22%23ff8a65%22%20font-family%3D%22sans-serif%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3EERRANDS%3C%2Ftext%3E%3Ctext%20x%3D%22155%22%20y%3D%22195%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20fill%3D%22%23b0bec5%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%20letter-spacing%3D%222%22%3E%3Ctspan%20x%3D%22155%22%20dy%3D%22-8%22%3EMORTAL%3C%2Ftspan%3E%3Ctspan%20x%3D%22155%22%20dy%3D%2218%22%3EPERIL%3C%2Ftspan%3E%3C%2Ftext%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22300%22%20r%3D%228%22%20fill%3D%22%23d7c49a%22%2F%3E%3Ctext%20x%3D%22300%22%20y%3D%22342%22%20text-anchor%3D%22middle%22%20fill%3D%22%23d7c49a%22%20font-family%3D%22serif%22%20font-size%3D%2224%22%20font-style%3D%22italic%22%3EFamily%20Clock%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "elements": [
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_nicholas_location",
+                  "state": "Home"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_nicholas_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(13% - 0px)",
+                    "left": "calc(39% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#2e7d32",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_kassia_location",
+                  "state": "Home"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_kassia_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(13% - 0px)",
+                    "left": "calc(61% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#6a1b9a",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_child_one_location",
+                  "state": "Home"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_child_one_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(27% - 0px)",
+                    "left": "calc(39% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#0277bd",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_child_two_location",
+                  "state": "Home"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_child_two_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(27% - 0px)",
+                    "left": "calc(61% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#ef6c00",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_nicholas_location",
+                  "state": "School"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_nicholas_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(23% - 0px)",
+                    "left": "calc(62% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#2e7d32",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_nicholas_location",
+                  "state": "Daycare"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_nicholas_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(23% - 0px)",
+                    "left": "calc(62% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#2e7d32",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_kassia_location",
+                  "state": "School"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_kassia_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(23% - 0px)",
+                    "left": "calc(84% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#6a1b9a",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_kassia_location",
+                  "state": "Daycare"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_kassia_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(23% - 0px)",
+                    "left": "calc(84% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#6a1b9a",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_child_one_location",
+                  "state": "School"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_child_one_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(37% - 0px)",
+                    "left": "calc(62% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#0277bd",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_child_one_location",
+                  "state": "Daycare"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_child_one_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(37% - 0px)",
+                    "left": "calc(62% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#0277bd",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_child_two_location",
+                  "state": "School"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_child_two_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(37% - 0px)",
+                    "left": "calc(84% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#ef6c00",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_child_two_location",
+                  "state": "Daycare"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_child_two_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(37% - 0px)",
+                    "left": "calc(84% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#ef6c00",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_nicholas_location",
+                  "state": "Activity"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_nicholas_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(44% - 0px)",
+                    "left": "calc(65% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#2e7d32",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_nicholas_location",
+                  "state": "Work"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_nicholas_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(44% - 0px)",
+                    "left": "calc(65% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#2e7d32",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_kassia_location",
+                  "state": "Activity"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_kassia_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(44% - 0px)",
+                    "left": "calc(87% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#6a1b9a",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_kassia_location",
+                  "state": "Work"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_kassia_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(44% - 0px)",
+                    "left": "calc(87% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#6a1b9a",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_child_one_location",
+                  "state": "Activity"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_child_one_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(58% - 0px)",
+                    "left": "calc(65% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#0277bd",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_child_one_location",
+                  "state": "Work"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_child_one_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(58% - 0px)",
+                    "left": "calc(65% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#0277bd",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_child_two_location",
+                  "state": "Activity"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_child_two_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(58% - 0px)",
+                    "left": "calc(87% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#ef6c00",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_child_two_location",
+                  "state": "Work"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_child_two_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(58% - 0px)",
+                    "left": "calc(87% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#ef6c00",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_nicholas_location",
+                  "state": "Olivet"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_nicholas_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(75% - 0px)",
+                    "left": "calc(39% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#2e7d32",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_kassia_location",
+                  "state": "Olivet"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_kassia_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(75% - 0px)",
+                    "left": "calc(61% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#6a1b9a",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_child_one_location",
+                  "state": "Olivet"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_child_one_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(89% - 0px)",
+                    "left": "calc(39% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#0277bd",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_child_two_location",
+                  "state": "Olivet"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_child_two_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(89% - 0px)",
+                    "left": "calc(61% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#ef6c00",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_nicholas_location",
+                  "state": "Away"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_nicholas_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(62% - 0px)",
+                    "left": "calc(13% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#2e7d32",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_nicholas_location",
+                  "state": "Errands"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_nicholas_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(62% - 0px)",
+                    "left": "calc(13% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#2e7d32",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_nicholas_location",
+                  "state": "With Family"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_nicholas_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(62% - 0px)",
+                    "left": "calc(13% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#2e7d32",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_kassia_location",
+                  "state": "Away"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_kassia_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(62% - 0px)",
+                    "left": "calc(35% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#6a1b9a",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_kassia_location",
+                  "state": "Errands"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_kassia_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(62% - 0px)",
+                    "left": "calc(35% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#6a1b9a",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_kassia_location",
+                  "state": "With Family"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_kassia_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(62% - 0px)",
+                    "left": "calc(35% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#6a1b9a",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_child_one_location",
+                  "state": "Away"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_child_one_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(76% - 0px)",
+                    "left": "calc(13% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#0277bd",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_child_one_location",
+                  "state": "Errands"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_child_one_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(76% - 0px)",
+                    "left": "calc(13% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#0277bd",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_child_one_location",
+                  "state": "With Family"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_child_one_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(76% - 0px)",
+                    "left": "calc(13% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#0277bd",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_child_two_location",
+                  "state": "Away"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_child_two_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(76% - 0px)",
+                    "left": "calc(35% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#ef6c00",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_child_two_location",
+                  "state": "Errands"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_child_two_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(76% - 0px)",
+                    "left": "calc(35% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#ef6c00",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_child_two_location",
+                  "state": "With Family"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_child_two_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(76% - 0px)",
+                    "left": "calc(35% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#ef6c00",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_nicholas_location",
+                  "state": "Mortal Peril"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_nicholas_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(46% - 0px)",
+                    "left": "calc(9% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#2e7d32",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_kassia_location",
+                  "state": "Mortal Peril"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_kassia_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(46% - 0px)",
+                    "left": "calc(31% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#6a1b9a",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_child_one_location",
+                  "state": "Mortal Peril"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_child_one_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(60% - 0px)",
+                    "left": "calc(9% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#0277bd",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "entity": "input_select.family_child_two_location",
+                  "state": "Mortal Peril"
+                }
+              ],
+              "elements": [
+                {
+                  "type": "state-label",
+                  "entity": "input_text.family_child_two_name",
+                  "prefix": "",
+                  "tap_action": {
+                    "action": "more-info"
+                  },
+                  "style": {
+                    "top": "calc(60% - 0px)",
+                    "left": "calc(31% - 0px)",
+                    "transform": "translate(-50%,-50%)",
+                    "color": "white",
+                    "background": "#ef6c00",
+                    "border-radius": "999px",
+                    "padding": "3px 6px",
+                    "font-size": "11px",
+                    "font-weight": "700",
+                    "box-shadow": "0 1px 6px rgba(0,0,0,.55)",
+                    "white-space": "nowrap"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "entities",
+          "title": "Family names and manual kid clock hands",
+          "show_header_toggle": false,
+          "entities": [
+            "input_text.family_nicholas_name",
+            "input_text.family_kassia_name",
+            "input_text.family_child_one_name",
+            "input_select.family_child_one_location",
+            "input_text.family_child_two_name",
+            "input_select.family_child_two_location"
+          ]
+        },
+        {
+          "type": "entities",
+          "title": "Kid school schedule",
+          "show_header_toggle": false,
+          "entities": [
+            "input_boolean.family_child_one_schedule_enabled",
+            "input_datetime.family_child_one_school_start",
+            "input_datetime.family_child_one_school_end",
+            "input_boolean.family_child_two_schedule_enabled",
+            "input_datetime.family_child_two_school_start",
+            "input_datetime.family_child_two_school_end"
+          ]
+        },
+        {
+          "type": "entities",
+          "title": "Phone tracking health",
+          "show_header_toggle": false,
+          "entities": [
+            "person.nicholas",
+            "device_tracker.nic_pixel_6",
+            "sensor.nic_pixel_6_battery_level",
+            "person.kassia",
+            "device_tracker.kassia_pixel_5_2",
+            "sensor.kassia_pixel_5_battery_level"
+          ]
+        },
+        {
+          "type": "entities",
+          "title": "Clock automation health",
+          "show_header_toggle": false,
+          "entities": [
+            {
+              "entity": "automation.family_clock_mirror_nicholas_phone_location",
+              "secondary_info": "last-triggered"
+            },
+            {
+              "entity": "automation.family_clock_mirror_kassia_phone_location",
+              "secondary_info": "last-triggered"
+            },
+            {
+              "entity": "automation.family_clock_child_one_school_schedule",
+              "secondary_info": "last-triggered"
+            },
+            {
+              "entity": "automation.family_clock_child_two_school_schedule",
+              "secondary_info": "last-triggered"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

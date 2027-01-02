@@ -1,0 +1,1748 @@
+{
+  "lovelace:dashboard-cameras": {
+    "id": 1,
+    "type": "result",
+    "success": true,
+    "result": {
+      "views": [
+        {
+          "title": "Home",
+          "cards": [
+            {
+              "square": false,
+              "type": "grid",
+              "columns": 2,
+              "cards": [
+                {
+                  "show_state": true,
+                  "show_name": true,
+                  "camera_view": "auto",
+                  "type": "picture-entity",
+                  "entity": "camera.girls_closet"
+                },
+                {
+                  "type": "picture-entity",
+                  "entity": "camera.front_door"
+                },
+                {
+                  "type": "picture-entity",
+                  "entity": "camera.girls_room"
+                },
+                {
+                  "type": "picture-entity",
+                  "entity": "camera.playroom"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "lovelace:map": {
+    "id": 2,
+    "type": "result",
+    "success": true,
+    "result": {
+      "strategy": {
+        "type": "map"
+      }
+    }
+  },
+  "automation:automation.frigate_notifications_0_12_0_2": {
+    "id": 3,
+    "type": "result",
+    "success": true,
+    "result": {
+      "config": {
+        "mode": "parallel",
+        "trigger_variables": {
+          "input_camera": "camera.front_door",
+          "camera": "{{ input_camera | replace('camera.', '') }}"
+        },
+        "variables": {
+          "input_camera": "camera.front_door",
+          "camera": "{{ input_camera | replace('camera.', '') }}",
+          "camera_name": "{{ camera | replace('_', ' ') | title }}",
+          "input_base_url": "",
+          "base_url": "{{ input_base_url.rstrip('/')}}",
+          "attachment": "thumbnail",
+          "critical_input": "true",
+          "critical": "{{ true if critical_input == 'true' else false }}",
+          "alert_once": false,
+          "update_thumbnail": false,
+          "ios_live_view": false,
+          "group": "",
+          "group_target": "{{ group | lower | replace('notify.', '') | replace(' ','_') }}",
+          "zone_only": true,
+          "input_zones": [
+            "close_enough_to_house",
+            "driveway"
+          ],
+          "zones": "{{ input_zones | list | lower }}",
+          "zone_multi": false,
+          "input_labels": [
+            "person",
+            "car"
+          ],
+          "labels": "{{ input_labels | list | lower }}",
+          "presence_entity": "",
+          "disable_times": [],
+          "cooldown": 30,
+          "loitering": false,
+          "loiter_timer": 0,
+          "fps": "{{ states('sensor.' + camera + '_camera_fps')|int(5) }}",
+          "state_only": false,
+          "input_entity": "",
+          "input_states": [],
+          "states_filter": "{{ input_states | list | lower }}",
+          "color": "cyan",
+          "sound": "default",
+          "tv": false,
+          "tv_position": "center",
+          "tv_size": "large",
+          "tv_duration": 10,
+          "tv_transparency": "0%",
+          "tv_interrupt": false,
+          "debug": false
+        },
+        "triggers": [
+          {
+            "platform": "event",
+            "event_type": "mobile_app_notification_action",
+            "event_data": {
+              "action": "silence-{{ camera }}"
+            },
+            "id": "silence"
+          },
+          {
+            "platform": "mqtt",
+            "topic": "frigate/events",
+            "payload": "{{ camera }}/new",
+            "value_template": "{{ value_json['after']['camera'] | lower | replace('-','_') }}/{{ value_json['type']}}",
+            "id": "frigate-event"
+          }
+        ],
+        "actions": [
+          {
+            "choose": [
+              {
+                "alias": "Silence New Object Notifications",
+                "conditions": [
+                  {
+                    "condition": "trigger",
+                    "id": "silence"
+                  }
+                ],
+                "sequence": [
+                  {
+                    "target": {
+                      "entity_id": "{{ this.entity_id }}"
+                    },
+                    "data": {
+                      "stop_actions": false
+                    },
+                    "action": "automation.turn_off"
+                  },
+                  {
+                    "delay": {
+                      "minutes": 30
+                    }
+                  },
+                  {
+                    "target": {
+                      "entity_id": "{{ this.entity_id }}"
+                    },
+                    "action": "automation.turn_on"
+                  }
+                ]
+              },
+              {
+                "alias": "Frigate Event",
+                "conditions": [
+                  {
+                    "condition": "trigger",
+                    "id": "frigate-event"
+                  },
+                  "{{ is_state(this.entity_id, 'on') }}",
+                  "{{ not this.attributes.last_triggered or (now() - this.attributes.last_triggered).seconds > cooldown }}",
+                  "{{ not disable_times|length or not now().hour in disable_times|map('int')|list }}"
+                ],
+                "sequence": [
+                  {
+                    "variables": {
+                      "id": "{{ trigger.payload_json['after']['id'] }}",
+                      "object": "{{ trigger.payload_json['after']['label'] }}",
+                      "label": "{{ object | title }}",
+                      "initial_home": "{{ presence_entity != '' and is_state(presence_entity, 'home') }}",
+                      "initial_entered_zones": "{{ trigger.payload_json['after']['entered_zones'] |lower}}",
+                      "zone_multi_filter": "{{zone_only and zone_multi and initial_entered_zones|length and zones and zones |reject('in', initial_entered_zones) |list |length == 0 }}",
+                      "title": "",
+                      "message": "{{ label }} detected - {{ camera_name }}",
+                      "tap_action": "/ccab4aaf_frigate/dashboard",
+                      "button_1": "View Clip",
+                      "button_2": "View Snapshot",
+                      "button_3": "Silence New Notifications",
+                      "url_1": "{{base_url}}/api/frigate/notifications/{{id}}/{{camera}}/clip.mp4",
+                      "url_2": "{{base_url}}/api/frigate/notifications/{{id}}/snapshot.jpg",
+                      "url_3": "silence-{{ camera }}",
+                      "icon": "door",
+                      "channel": ""
+                    }
+                  },
+                  {
+                    "alias": "Debug: write to Log",
+                    "choose": [
+                      {
+                        "conditions": [
+                          "{{debug}}"
+                        ],
+                        "sequence": [
+                          {
+                            "data_template": {
+                              "name": "Frigate Notification",
+                              "message": "DEBUG: \n  Info:\n    fps: {{fps}}, \n    frigate event id: {{id}}, \n    object (formatted): {{object}} ({{label}}),\n  Config: \n    camera(formatted): {{camera}}({{camera_name}}), \n    Base URL: {{base_url}}, \n    critical: {{critical}}, \n    alert once: {{alert_once}}, \n    Update Thumbnails: {{update_thumbnail}}, \n    Target: {{'group (input/formatted): ' + group + '/' + group_target + ', ' if group else 'Mobile Device'}}\n    cooldown: {{cooldown}}s, \n    loiter timer: {{loiter_timer}}s,\n    color: {{color}}, \n    sound: {{sound}},\n    Title: {{title}}, \n    Message: {{message}},\n    tap_action: {{tap_action}}, \n    button 1 Text/URL: {{iif(button_1, button_1, 'unset')}} ({{url_1}}), \n    button 2 Text/URL: {{button_2}} ({{url_2}}), \n    button 3 Text/URL: {{button_3}} ({{url_3}}), \n    icon: {{icon}}\n    tv: {{tv}}, \n    tv_position: {{tv_position}}, \n    tv_size: {{tv_size}}, \n    tv_duration: {{tv_duration}}, \n    tv_transparency: {{tv_transparency}}, \n    tv_interrupt: {{tv_interrupt}}, \n  Filters: \n    Zones: \n      zone filter toggle on: {{zone_only}}, \n      Multi Zone toggle on: {{zone_multi}}, \n      Required zones: {{input_zones}}, \n      Entered Zones: {{initial_entered_zones}}, \n      Zone Filter TEST: {{'PASS (Multi)' if zone_multi_filter else 'PASS' if ( not zone_only or not zone_multi and zones|select('in', initial_entered_zones)|list|length ) else 'FAIL (Multi)' if zone_multi else 'FAIL' }}, \n    Required objects TEST: \n      Input: {{input_labels}}, \n      TEST: {{'PASS' if not labels|length or object in labels else 'FAIL'}}\n    presence entity (not home):\n      Entity: {{presence_entity}}\n      TEST:  {{'PASS' if not initial_home else 'FAIL'}}, \n    disabled times: {{disable_times}}, \n    State Filter: \n      state filter toggle on: {{state_only}}, \n      state filter entity: {{input_entity}}, \n      required states: {{input_states}}, \n      State Filter TEST: {{'PASS' if not state_only or states(input_entity) in states_filter else 'FAIL' }},\n"
+                            },
+                            "action": "logbook.log"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "alias": "Notifications enabled for object label",
+                    "condition": "template",
+                    "value_template": "{{ not labels|length or object in labels }}"
+                  },
+                  {
+                    "alias": "Notify on new object",
+                    "choose": [
+                      {
+                        "conditions": [
+                          "{{ not zone_only or (not zone_multi and zones|select('in', initial_entered_zones)|list|length > 0) or (zone_multi and initial_entered_zones|length > 0 and zones |reject('in', initial_entered_zones) |list |length == 0) }}",
+                          "{{ not initial_home }}",
+                          "{{ not state_only or states(input_entity) in states_filter }}"
+                        ],
+                        "sequence": [
+                          {
+                            "choose": [
+                              {
+                                "conditions": "{{ not group_target }}",
+                                "sequence": [
+                                  {
+                                    "device_id": "ee055f42bdc9b840267d0a1dbaa26e6b",
+                                    "domain": "mobile_app",
+                                    "type": "notify",
+                                    "title": "{{title}}",
+                                    "message": "{{message}}",
+                                    "data": {
+                                      "tag": "{{ id }}",
+                                      "group": "{{ camera }}-frigate-notification",
+                                      "color": "{{color}}",
+                                      "image": "/api/frigate/notifications/{{id}}/{{attachment}}.jpg?format=android",
+                                      "clickAction": "{{tap_action}}",
+                                      "ttl": "{{ iif(critical, 0, 3600000) }}",
+                                      "priority": "{{ iif(critical, 'high', 'normal') }}",
+                                      "notification_icon": "{{icon}}",
+                                      "channel": "{{channel}}",
+                                      "url": "{{tap_action}}",
+                                      "attachment": {
+                                        "url": "/api/frigate/notifications/{{id}}/{{attachment}}.jpg"
+                                      },
+                                      "push": {
+                                        "sound": "{{sound}}",
+                                        "interruption-level": "{{ iif(critical, 'critical', 'active') }}"
+                                      },
+                                      "entity_id": "{{ iif(ios_live_view, input_camera, '' ) }}",
+                                      "actions": [
+                                        {
+                                          "action": "URI",
+                                          "title": "{{button_1}}",
+                                          "uri": "{{url_1}}"
+                                        },
+                                        {
+                                          "action": "URI",
+                                          "title": "{{button_2}}",
+                                          "uri": "{{url_2}}"
+                                        },
+                                        {
+                                          "action": "{{ 'URI' if '/' in url_3 else url_3 }}",
+                                          "title": "{{button_3}}",
+                                          "uri": "{{url_3}}",
+                                          "destructive": true
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "conditions": "{{ tv }}",
+                                "sequence": [
+                                  {
+                                    "data": {
+                                      "title": "{{title}}",
+                                      "message": "{{message}}",
+                                      "data": {
+                                        "tag": "{{ id }}",
+                                        "group": "{{ camera }}-frigate-notification",
+                                        "color": "{{color}}",
+                                        "clickAction": "{{tap_action}}",
+                                        "ttl": "{{ iif(critical, 0, 3600000) }}",
+                                        "priority": "{{ iif(critical, 'high', 'normal') }}",
+                                        "notification_icon": "{{icon}}",
+                                        "channel": "{{channel}}",
+                                        "image": {
+                                          "url": "{{base_url}}/api/frigate/notifications/{{id}}/snapshot.jpg"
+                                        },
+                                        "fontsize": "{{tv_size}}",
+                                        "position": "{{tv_position}}",
+                                        "duration": "{{tv_duration}}",
+                                        "transparency": "{{tv_transparency}}",
+                                        "interrupt": "{{tv_interrupt}}",
+                                        "timeout": 30,
+                                        "url": "{{tap_action}}",
+                                        "attachment": {
+                                          "url": "/api/frigate/notifications/{{id}}/{{attachment}}.jpg"
+                                        },
+                                        "push": {
+                                          "sound": "{{sound}}"
+                                        },
+                                        "interruption-level": "{{ iif(critical, 'critical', 'active') }}",
+                                        "entity_id": "{{ iif(ios_live_view, input_camera, '' ) }}",
+                                        "actions": [
+                                          {
+                                            "action": "URI",
+                                            "title": "{{button_1}}",
+                                            "uri": "{{url_1}}"
+                                          },
+                                          {
+                                            "action": "URI",
+                                            "title": "{{button_2}}",
+                                            "uri": "{{url_2}}"
+                                          },
+                                          {
+                                            "action": "{{ 'URI' if '/' in url_3 else url_3 }}",
+                                            "title": "{{button_3}}",
+                                            "uri": "{{url_3}}",
+                                            "destructive": true
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "action": "notify.{{ group_target }}"
+                                  }
+                                ]
+                              }
+                            ],
+                            "default": [
+                              {
+                                "data": {
+                                  "title": "{{title}}",
+                                  "message": "{{message}}",
+                                  "data": {
+                                    "tag": "{{ id }}{{'-loitering' if loitering}}",
+                                    "group": "{{ camera }}-frigate-notification{{'-loitering' if loitering}}",
+                                    "color": "{{color}}",
+                                    "image": "/api/frigate/notifications/{{id}}/{{attachment}}.jpg?format=android",
+                                    "clickAction": "{{tap_action}}",
+                                    "ttl": "{{ iif(critical, 0, 3600000) }}",
+                                    "priority": "{{ iif(critical, 'high', 'normal') }}",
+                                    "notification_icon": "{{icon}}",
+                                    "channel": "{{channel}}",
+                                    "fontsize": "{{tv_size}}",
+                                    "position": "{{tv_position}}",
+                                    "duration": "{{tv_duration}}",
+                                    "transparency": "{{tv_transparency}}",
+                                    "interrupt": "{{tv_interrupt}}",
+                                    "url": "{{tap_action}}",
+                                    "attachment": {
+                                      "url": "/api/frigate/notifications/{{id}}/{{attachment}}.jpg"
+                                    },
+                                    "push": {
+                                      "sound": "{{sound}}",
+                                      "interruption-level": "{{ iif(critical, 'critical', 'active') }}"
+                                    },
+                                    "entity_id": "{{ iif(ios_live_view, input_camera, '' ) }}",
+                                    "actions": [
+                                      {
+                                        "action": "URI",
+                                        "title": "{{button_1}}",
+                                        "uri": "{{url_1}}"
+                                      },
+                                      {
+                                        "action": "URI",
+                                        "title": "{{button_2}}",
+                                        "uri": "{{url_2}}"
+                                      },
+                                      {
+                                        "action": "{{ 'URI' if '/' in url_3 else url_3 }}",
+                                        "title": "{{button_3}}",
+                                        "uri": "{{url_3}}",
+                                        "destructive": true
+                                      }
+                                    ]
+                                  }
+                                },
+                                "action": "notify.{{ group_target }}"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "repeat": {
+                      "sequence": [
+                        {
+                          "wait_for_trigger": [
+                            {
+                              "platform": "mqtt",
+                              "topic": "frigate/events",
+                              "payload": "{{ id }}",
+                              "value_template": "{{ value_json['after']['id'] }}"
+                            }
+                          ],
+                          "timeout": {
+                            "minutes": 2
+                          },
+                          "continue_on_timeout": false
+                        },
+                        {
+                          "variables": {
+                            "event": "{{ wait.trigger.payload_json }}",
+                            "loitering": "{{ loiter_timer and event['before']['motionless_count']/fps/60 < loiter_timer and event['after']['motionless_count']/fps/60 >= loiter_timer }}",
+                            "new_snapshot": "{{ update_thumbnail and event['before']['snapshot_time'] != event['after']['snapshot_time'] }}",
+                            "home": "{{ presence_entity != '' and is_state(presence_entity, 'home') }}",
+                            "presence_changed": "{{ presence_entity != '' and as_datetime(event['before']['frame_time']) < states[presence_entity].last_changed }}",
+                            "last_zones": "{{ event['before']['entered_zones'] |lower}}",
+                            "entered_zones": "{{ event['after']['entered_zones'] |lower}}",
+                            "zone_filter": "{{ not zone_only or zones|select('in', entered_zones)|list|length > 0 }}",
+                            "zone_multi_filter": "{{not zone_only or not zone_multi or ( entered_zones|list|length > 0 and zones and zones|reject('in', entered_zones)|list|length == 0 ) }}",
+                            "stationary_moved": "{{ event['after']['position_changes'] > event['before']['position_changes'] }}",
+                            "zone_only_changed": "{{ zone_only and (entered_zones|length > 0 and not last_zones|length) }}",
+                            "entered_zones_changed": "{{ zones|length > 0 and (zones|select('in', entered_zones)|list|length > 0 and not zones|select('in', last_zones)|list|length) }}",
+                            "state_true": "{{ not state_only or states(input_entity) in states_filter }}",
+                            "sub_label": "{{ event['after']['sub_label']}}",
+                            "sub_label_changed": "{{ sub_label != event['before']['sub_label'] }}",
+                            "update": "{{ alert_once or (new_snapshot and not loitering and not presence_changed and not zone_only_changed and not entered_zones_changed and not sub_label_changed) }}",
+                            "title": "{% if sub_label %} \n  {{title | replace('A Person', sub_label|title) | replace('Person', sub_label|title)}}\n{%else%}\n  {{title}}\n{%endif%}\n",
+                            "message": "{% if sub_label %} \n  {{message | replace('A Person', sub_label|title) | replace('Person', sub_label|title)}}\n{%else%}\n  {{message}}\n{%endif%}\n"
+                          }
+                        },
+                        {
+                          "alias": "Debug: write to Log",
+                          "choose": [
+                            {
+                              "conditions": [
+                                "{{debug}}"
+                              ],
+                              "sequence": [
+                                {
+                                  "data_template": {
+                                    "name": "Frigate Notification",
+                                    "message": "DEBUG (in loop): \n  Info: \n    Last Zones: {{last_zones}}, \n    Current zones: {{entered_zones}}, \n    sublabel: {{sub_label}},\n    iOS sound: {{update if not critical else 'yes due critical notifications'}}, \n    Android Sound: {{'disabled by alert once' if alert_once else 'enabled'}}, \n  Triggers: \n    New Snapshot: {{new_snapshot}}, \n    Presence Changed: {{presence_changed}}, \n    stationary moved: {{stationary_moved}}, \n    entered zones changed: {{entered_zones_changed}}, \n    sublabel changed: {{sub_label_changed}}, \n  Conditions: \n    Loitering: {{loitering}}\n      or \n    Presence Entity not home: {{'ON' if presence_entity != '' else 'OFF'}} - {{'PASS' if not home else 'FAIL'}}, \n    zone filter TEST: {{'ON' if zone_only else 'OFF'}} - {{'PASS' if zone_filter else 'FAIL'}}, \n    multi-zone filter: {{'OFF' if not zone_only or not zone_multi else 'ON'}} - {{'PASS' if not zone_only or not zone_multi or ( entered_zones|length and zones and zones |reject('in', entered_zones) |list |length == 0 ) else 'FAIL'}}, \n    state filter TEST: {{'ON' if state_only else 'OFF'}} - {{'PASS' if state_true else 'FAIL'}}\n\n    image: \"/api/frigate/notifications/{{id}}/{{attachment}}.jpg\"\n"
+                                  },
+                                  "action": "logbook.log"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "alias": "Notify on loitering or significant change",
+                          "choose": [
+                            {
+                              "conditions": "{{ loitering or (not home and zone_filter and zone_multi_filter and state_true and (new_snapshot or presence_changed or stationary_moved or zone_only_changed or entered_zones_changed or sub_label_changed)) }}",
+                              "sequence": [
+                                {
+                                  "choose": [
+                                    {
+                                      "conditions": "{{ not group_target }}",
+                                      "sequence": [
+                                        {
+                                          "device_id": "ee055f42bdc9b840267d0a1dbaa26e6b",
+                                          "domain": "mobile_app",
+                                          "type": "notify",
+                                          "title": "{{title}}",
+                                          "message": "{{message}}",
+                                          "data": {
+                                            "tag": "{{ id }}{{'-loitering' if loitering}}",
+                                            "group": "{{ camera }}-frigate-notification{{'-loitering' if loitering}}",
+                                            "color": "{{color}}",
+                                            "image": "/api/frigate/notifications/{{id}}/{{attachment}}.jpg?format=android",
+                                            "clickAction": "{{tap_action}}",
+                                            "ttl": "{{ iif(critical, 0, 3600000) }}",
+                                            "priority": "{{ iif(critical, 'high', 'normal') }}",
+                                            "alert_once": "{{ alert_once }}",
+                                            "notification_icon": "{{icon}}",
+                                            "channel": "{{channel}}",
+                                            "url": "{{tap_action}}",
+                                            "attachment": {
+                                              "url": "/api/frigate/notifications/{{id}}/{{attachment}}.jpg"
+                                            },
+                                            "push": {
+                                              "sound": "{{ iif(update, 'none', sound) }}",
+                                              "interruption-level": "{{ iif(critical, 'critical', 'active') }}"
+                                            },
+                                            "entity_id": "{{ iif(ios_live_view, input_camera, '' ) }}",
+                                            "actions": [
+                                              {
+                                                "action": "URI",
+                                                "title": "{{button_1}}",
+                                                "uri": "{{url_1}}"
+                                              },
+                                              {
+                                                "action": "URI",
+                                                "title": "{{button_2}}",
+                                                "uri": "{{url_2}}"
+                                              },
+                                              {
+                                                "action": "{{ 'URI' if '/' in url_3 else url_3 }}",
+                                                "title": "{{button_3}}",
+                                                "uri": "{{url_3}}",
+                                                "destructive": true
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "conditions": "{{ tv }}",
+                                      "sequence": [
+                                        {
+                                          "data": {
+                                            "title": "{{title}}",
+                                            "message": "{{message}}",
+                                            "data": {
+                                              "tag": "{{ id }}{{'-loitering' if loitering}}",
+                                              "group": "{{ camera }}-frigate-notification{{'-loitering' if loitering}}",
+                                              "color": "{{color}}",
+                                              "clickAction": "{{tap_action}}",
+                                              "ttl": "{{ iif(critical, 0, 3600000) }}",
+                                              "priority": "{{ iif(critical, 'high', 'normal') }}",
+                                              "alert_once": "{{ alert_once }}",
+                                              "notification_icon": "{{icon}}",
+                                              "channel": "{{channel}}",
+                                              "image": {
+                                                "url": "{{base_url}}/api/frigate/notifications/{{id}}/snapshot.jpg"
+                                              },
+                                              "fontsize": "{{tv_size}}",
+                                              "position": "{{tv_position}}",
+                                              "duration": "{{tv_duration}}",
+                                              "transparency": "{{tv_transparency}}",
+                                              "interrupt": "{{tv_interrupt}}",
+                                              "timeout": 30,
+                                              "url": "{{tap_action}}",
+                                              "attachment": {
+                                                "url": "/api/frigate/notifications/{{id}}/{{attachment}}.jpg"
+                                              },
+                                              "push": {
+                                                "sound": "{{ iif(update, 'none', sound) }}"
+                                              },
+                                              "interruption-level": "{{ iif(critical, 'critical', 'active') }}",
+                                              "entity_id": "{{ iif(ios_live_view, input_camera, '' ) }}",
+                                              "actions": [
+                                                {
+                                                  "action": "URI",
+                                                  "title": "{{button_1}}",
+                                                  "uri": "{{url_1}}"
+                                                },
+                                                {
+                                                  "action": "URI",
+                                                  "title": "{{button_2}}",
+                                                  "uri": "{{url_2}}"
+                                                },
+                                                {
+                                                  "action": "{{ 'URI' if '/' in url_3 else url_3 }}",
+                                                  "title": "{{button_3}}",
+                                                  "uri": "{{url_3}}",
+                                                  "destructive": true
+                                                }
+                                              ]
+                                            }
+                                          },
+                                          "action": "notify.{{ group_target }}"
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "default": [
+                                    {
+                                      "data": {
+                                        "title": "{{title}}",
+                                        "message": "{{message}}",
+                                        "data": {
+                                          "tag": "{{ id }}{{'-loitering' if loitering}}",
+                                          "group": "{{ camera }}-frigate-notification{{'-loitering' if loitering}}",
+                                          "color": "{{color}}",
+                                          "image": "/api/frigate/notifications/{{id}}/{{attachment}}.jpg?format=android",
+                                          "clickAction": "{{tap_action}}",
+                                          "ttl": "{{ iif(critical, 0, 3600000) }}",
+                                          "priority": "{{ iif(critical, 'high', 'normal') }}",
+                                          "alert_once": "{{ alert_once }}",
+                                          "notification_icon": "{{icon}}",
+                                          "channel": "{{channel}}",
+                                          "fontsize": "{{tv_size}}",
+                                          "position": "{{tv_position}}",
+                                          "duration": "{{tv_duration}}",
+                                          "transparency": "{{tv_transparency}}",
+                                          "interrupt": "{{tv_interrupt}}",
+                                          "url": "{{tap_action}}",
+                                          "attachment": {
+                                            "url": "/api/frigate/notifications/{{id}}/{{attachment}}.jpg"
+                                          },
+                                          "push": {
+                                            "sound": "{{ iif(update, 'none', sound) }}",
+                                            "interruption-level": "{{ iif(critical, 'critical', 'active') }}"
+                                          },
+                                          "entity_id": "{{ iif(ios_live_view, input_camera, '' ) }}",
+                                          "actions": [
+                                            {
+                                              "action": "URI",
+                                              "title": "{{button_1}}",
+                                              "uri": "{{url_1}}"
+                                            },
+                                            {
+                                              "action": "URI",
+                                              "title": "{{button_2}}",
+                                              "uri": "{{url_2}}"
+                                            },
+                                            {
+                                              "action": "{{ 'URI' if '/' in url_3 else url_3 }}",
+                                              "title": "{{button_3}}",
+                                              "uri": "{{url_3}}",
+                                              "destructive": true
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      "action": "notify.{{ group_target }}"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "until": "{{ not wait.trigger or wait.trigger.payload_json['type'] == 'end' }}"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "id": "1705840934917",
+        "alias": "Frigate Notifications (0.12.0.2)",
+        "description": "Front Door to Nic's Phone"
+      }
+    }
+  },
+  "automation:automation.notify_of_office_door_opening": {
+    "id": 4,
+    "type": "result",
+    "success": true,
+    "result": {
+      "config": {
+        "id": "1723041386656",
+        "alias": "DM 01 - Gun Safe Door Open",
+        "description": "NOT WORKING RIGHT NOW - SENSOR WON'T JOIN NETWORK",
+        "trigger": [
+          {
+            "platform": "state",
+            "entity_id": [
+              "binary_sensor.door_monitor_01_opening"
+            ],
+            "from": "off",
+            "to": "on"
+          }
+        ],
+        "condition": [
+          {
+            "condition": "device",
+            "device_id": "ee055f42bdc9b840267d0a1dbaa26e6b",
+            "domain": "device_tracker",
+            "entity_id": "e35604d2dcfe54fe5c2472f0ad4f86d7",
+            "type": "is_not_home",
+            "enabled": false
+          }
+        ],
+        "action": [
+          {
+            "device_id": "ee055f42bdc9b840267d0a1dbaa26e6b",
+            "domain": "mobile_app",
+            "type": "notify",
+            "message": "Playroom door open",
+            "title": "Door Open"
+          }
+        ],
+        "mode": "single"
+      }
+    }
+  },
+  "automation:automation.battery_low_warning": {
+    "id": 5,
+    "type": "result",
+    "success": true,
+    "result": {
+      "config": {
+        "id": "1723211835434",
+        "alias": "Battery - DM 01",
+        "description": "door monitor battery is less than 20%",
+        "trigger": [
+          {
+            "type": "battery_level",
+            "platform": "device",
+            "device_id": "6ca71c5ce75f0a801fce42165206ea13",
+            "entity_id": "fa13798e5330fe68ba6c95fda765b0be",
+            "domain": "sensor",
+            "below": 20
+          }
+        ],
+        "condition": [],
+        "action": [
+          {
+            "device_id": "ee055f42bdc9b840267d0a1dbaa26e6b",
+            "domain": "mobile_app",
+            "type": "notify",
+            "message": "door monitor 01 low on battery",
+            "title": "Low Battery!"
+          }
+        ],
+        "mode": "single"
+      }
+    }
+  },
+  "automation:automation.alert_1": {
+    "id": 6,
+    "type": "result",
+    "success": true,
+    "result": {
+      "config": {
+        "id": "1723550027462",
+        "alias": "TEST Alert",
+        "description": "Testing Alerts",
+        "trigger": [],
+        "condition": [],
+        "action": [
+          {
+            "action": "notify.mobile_app_nic_pixel_6",
+            "data": {
+              "message": "Testing alert to Nic's phone",
+              "title": "TEST",
+              "data": {
+                "color": "red",
+                "channel": "test",
+                "importance": "high"
+              }
+            }
+          },
+          {
+            "action": "notify.all_phones",
+            "data": {
+              "title": "RED ALERT",
+              "message": "TEST ENTITY alert hasn been triggered"
+            },
+            "enabled": false
+          }
+        ],
+        "mode": "single"
+      }
+    }
+  },
+  "automation:automation.battery_nic_s_phone": {
+    "id": 7,
+    "type": "result",
+    "success": true,
+    "result": {
+      "config": {
+        "id": "1723582854606",
+        "alias": "Battery - Nic's Phone",
+        "description": "",
+        "trigger": [
+          {
+            "type": "battery_level",
+            "platform": "device",
+            "device_id": "ee055f42bdc9b840267d0a1dbaa26e6b",
+            "entity_id": "e9cb5dcef5b42ad968cef197da90cb59",
+            "domain": "sensor",
+            "below": 80,
+            "for": {
+              "hours": 0,
+              "minutes": 0,
+              "seconds": 1
+            },
+            "above": 0
+          }
+        ],
+        "condition": [
+          {
+            "condition": "time",
+            "after": "06:00:00",
+            "before": "11:00:00",
+            "enabled": true
+          },
+          {
+            "type": "is_not_plugged_in",
+            "condition": "device",
+            "device_id": "ee055f42bdc9b840267d0a1dbaa26e6b",
+            "entity_id": "a932aa681b64875d0319b0cd612b5822",
+            "domain": "binary_sensor",
+            "for": {
+              "hours": 0,
+              "minutes": 0,
+              "seconds": 10
+            }
+          }
+        ],
+        "action": [
+          {
+            "action": "notify.mobile_app_nic_pixel_6",
+            "data": {
+              "data": {
+                "color": "blue"
+              },
+              "title": "Low Battery",
+              "message": "charge it up buttercup"
+            },
+            "enabled": false
+          },
+          {
+            "action": "notify.notify",
+            "metadata": {},
+            "data": {
+              "target": "notify.nic",
+              "message": "testy",
+              "title": "see me",
+              "data": {
+                "color": "red"
+              }
+            }
+          }
+        ],
+        "mode": "single"
+      }
+    }
+  },
+  "automation:automation.garage_door_open_after_hours": {
+    "id": 8,
+    "type": "result",
+    "success": true,
+    "result": {
+      "config": {
+        "id": "1724414379774",
+        "alias": "Garage Door Open After Hours",
+        "description": "",
+        "trigger": [
+          {
+            "type": "opened",
+            "platform": "device",
+            "device_id": "0c9732a0e383a4c9d382b88ab028e170",
+            "entity_id": "484ae47846821c396a7048a0db5fe936",
+            "domain": "binary_sensor",
+            "for": {
+              "hours": 0,
+              "minutes": 10,
+              "seconds": 0
+            }
+          }
+        ],
+        "condition": [
+          {
+            "condition": "time",
+            "after": "21:00:00",
+            "weekday": [
+              "sat",
+              "fri",
+              "thu",
+              "wed",
+              "tue",
+              "mon",
+              "sun"
+            ]
+          }
+        ],
+        "action": [
+          {
+            "action": "notify.mobile_app_nic_pixel_6",
+            "metadata": {},
+            "data": {
+              "data": {
+                "color": "red"
+              },
+              "title": "Garage Door Open",
+              "message": "Shut the garge door"
+            }
+          }
+        ],
+        "mode": "single"
+      }
+    }
+  },
+  "automation:automation.door_monitor_playroom_door_open": {
+    "id": 9,
+    "type": "result",
+    "success": true,
+    "result": {
+      "config": {
+        "id": "1724463276293",
+        "alias": "DM 02 - Playroom Door Open",
+        "description": "",
+        "trigger": [
+          {
+            "platform": "state",
+            "entity_id": [
+              "binary_sensor.door_monitor_02_opening"
+            ],
+            "from": "off",
+            "to": "on"
+          }
+        ],
+        "condition": [
+          {
+            "condition": "or",
+            "conditions": [
+              {
+                "condition": "time",
+                "after": "21:00:00",
+                "weekday": [
+                  "sun",
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "sat",
+                  "fri"
+                ]
+              },
+              {
+                "condition": "time",
+                "before": "05:00:00",
+                "weekday": [
+                  "sun",
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri",
+                  "sat"
+                ]
+              }
+            ]
+          }
+        ],
+        "action": [
+          {
+            "device_id": "ee055f42bdc9b840267d0a1dbaa26e6b",
+            "domain": "mobile_app",
+            "type": "notify",
+            "message": "Playroom door open",
+            "title": "Door Open",
+            "enabled": false
+          },
+          {
+            "action": "notify.mobile_app_nic_pixel_6",
+            "metadata": {},
+            "data": {
+              "data": {
+                "channel": "test",
+                "color": "blue"
+              },
+              "message": "Playroom Door Opened!",
+              "title": "Door Open"
+            }
+          }
+        ],
+        "mode": "single"
+      }
+    }
+  },
+  "automation:automation.dm_03": {
+    "id": 10,
+    "type": "result",
+    "success": true,
+    "result": {
+      "config": {
+        "id": "1724500044874",
+        "alias": "DM 03 - Front Door Open",
+        "description": "",
+        "trigger": [
+          {
+            "platform": "state",
+            "entity_id": [
+              "binary_sensor.door_monitor_03_opening"
+            ],
+            "from": "off",
+            "to": "on"
+          }
+        ],
+        "condition": [
+          {
+            "condition": "or",
+            "conditions": [
+              {
+                "condition": "time",
+                "after": "21:00:00",
+                "weekday": [
+                  "sun",
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri",
+                  "sat"
+                ]
+              },
+              {
+                "condition": "time",
+                "before": "05:00:00",
+                "weekday": [
+                  "sun",
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri",
+                  "sat"
+                ]
+              }
+            ]
+          }
+        ],
+        "action": [
+          {
+            "device_id": "ee055f42bdc9b840267d0a1dbaa26e6b",
+            "domain": "mobile_app",
+            "type": "notify",
+            "message": "Playroom door open",
+            "title": "Door Open",
+            "enabled": false
+          },
+          {
+            "action": "notify.mobile_app_nic_pixel_6",
+            "metadata": {},
+            "data": {
+              "data": {
+                "channel": "test",
+                "color": "blue"
+              },
+              "message": "Front Door Opened!",
+              "title": "Door Open"
+            }
+          }
+        ],
+        "mode": "single"
+      }
+    }
+  },
+  "automation:automation.girls_moving_at_night": {
+    "id": 11,
+    "type": "result",
+    "success": true,
+    "result": {
+      "config": {
+        "mode": "parallel",
+        "trigger_variables": {
+          "input_camera": "camera.girls_room",
+          "camera": "{{ input_camera | replace('camera.', '') }}"
+        },
+        "variables": {
+          "input_camera": "camera.girls_room",
+          "camera": "{{ input_camera | replace('camera.', '') }}",
+          "camera_name": "{{ camera | replace('_', ' ') | title }}",
+          "input_base_url": "",
+          "base_url": "{{ input_base_url.rstrip('/')}}",
+          "attachment": "thumbnail",
+          "critical_input": "false",
+          "critical": "{{ true if critical_input == 'true' else false }}",
+          "alert_once": false,
+          "update_thumbnail": false,
+          "ios_live_view": false,
+          "group": "",
+          "group_target": "{{ group | lower | replace('notify.', '') | replace(' ','_') }}",
+          "zone_only": true,
+          "input_zones": [
+            "Girls_Active"
+          ],
+          "zones": "{{ input_zones | list | lower }}",
+          "zone_multi": false,
+          "input_labels": [
+            "person"
+          ],
+          "labels": "{{ input_labels | list | lower }}",
+          "presence_entity": "",
+          "disable_times": [
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20"
+          ],
+          "cooldown": 300,
+          "loitering": false,
+          "loiter_timer": 0,
+          "fps": "{{ states('sensor.' + camera + '_camera_fps')|int(5) }}",
+          "state_only": false,
+          "input_entity": "",
+          "input_states": [],
+          "states_filter": "{{ input_states | list | lower }}",
+          "color": "indigo",
+          "sound": "default",
+          "tv": false,
+          "tv_position": "center",
+          "tv_size": "large",
+          "tv_duration": 10,
+          "tv_transparency": "0%",
+          "tv_interrupt": false,
+          "debug": false
+        },
+        "triggers": [
+          {
+            "platform": "event",
+            "event_type": "mobile_app_notification_action",
+            "event_data": {
+              "action": "silence-{{ camera }}"
+            },
+            "id": "silence"
+          },
+          {
+            "platform": "mqtt",
+            "topic": "frigate/events",
+            "payload": "{{ camera }}/new",
+            "value_template": "{{ value_json['after']['camera'] | lower | replace('-','_') }}/{{ value_json['type']}}",
+            "id": "frigate-event"
+          }
+        ],
+        "actions": [
+          {
+            "choose": [
+              {
+                "alias": "Silence New Object Notifications",
+                "conditions": [
+                  {
+                    "condition": "trigger",
+                    "id": "silence"
+                  }
+                ],
+                "sequence": [
+                  {
+                    "target": {
+                      "entity_id": "{{ this.entity_id }}"
+                    },
+                    "data": {
+                      "stop_actions": false
+                    },
+                    "action": "automation.turn_off"
+                  },
+                  {
+                    "delay": {
+                      "minutes": 45
+                    }
+                  },
+                  {
+                    "target": {
+                      "entity_id": "{{ this.entity_id }}"
+                    },
+                    "action": "automation.turn_on"
+                  }
+                ]
+              },
+              {
+                "alias": "Frigate Event",
+                "conditions": [
+                  {
+                    "condition": "trigger",
+                    "id": "frigate-event"
+                  },
+                  "{{ is_state(this.entity_id, 'on') }}",
+                  "{{ not this.attributes.last_triggered or (now() - this.attributes.last_triggered).seconds > cooldown }}",
+                  "{{ not disable_times|length or not now().hour in disable_times|map('int')|list }}"
+                ],
+                "sequence": [
+                  {
+                    "variables": {
+                      "id": "{{ trigger.payload_json['after']['id'] }}",
+                      "object": "{{ trigger.payload_json['after']['label'] }}",
+                      "label": "{{ object | title }}",
+                      "initial_home": "{{ presence_entity != '' and is_state(presence_entity, 'home') }}",
+                      "initial_entered_zones": "{{ trigger.payload_json['after']['entered_zones'] |lower}}",
+                      "zone_multi_filter": "{{zone_only and zone_multi and initial_entered_zones|length and zones and zones |reject('in', initial_entered_zones) |list |length == 0 }}",
+                      "title": "",
+                      "message": "{{ label }} detected - {{ camera_name }}",
+                      "tap_action": "{{base_url}}/api/frigate/notifications/{{id}}/{{camera}}/clip.mp4",
+                      "button_1": "View Clip",
+                      "button_2": "View Snapshot",
+                      "button_3": "Silence New Notifications",
+                      "url_1": "{{base_url}}/api/frigate/notifications/{{id}}/{{camera}}/clip.mp4",
+                      "url_2": "{{base_url}}/api/frigate/notifications/{{id}}/snapshot.jpg",
+                      "url_3": "silence-{{ camera }}",
+                      "icon": "mdi:cctv",
+                      "channel": ""
+                    }
+                  },
+                  {
+                    "alias": "Debug: write to Log",
+                    "choose": [
+                      {
+                        "conditions": [
+                          "{{debug}}"
+                        ],
+                        "sequence": [
+                          {
+                            "data_template": {
+                              "name": "Frigate Notification",
+                              "message": "DEBUG: \n  Info:\n    fps: {{fps}}, \n    frigate event id: {{id}}, \n    object (formatted): {{object}} ({{label}}),\n  Config: \n    camera(formatted): {{camera}}({{camera_name}}), \n    Base URL: {{base_url}}, \n    critical: {{critical}}, \n    alert once: {{alert_once}}, \n    Update Thumbnails: {{update_thumbnail}}, \n    Target: {{'group (input/formatted): ' + group + '/' + group_target + ', ' if group else 'Mobile Device'}}\n    cooldown: {{cooldown}}s, \n    loiter timer: {{loiter_timer}}s,\n    color: {{color}}, \n    sound: {{sound}},\n    Title: {{title}}, \n    Message: {{message}},\n    tap_action: {{tap_action}}, \n    button 1 Text/URL: {{iif(button_1, button_1, 'unset')}} ({{url_1}}), \n    button 2 Text/URL: {{button_2}} ({{url_2}}), \n    button 3 Text/URL: {{button_3}} ({{url_3}}), \n    icon: {{icon}}\n    tv: {{tv}}, \n    tv_position: {{tv_position}}, \n    tv_size: {{tv_size}}, \n    tv_duration: {{tv_duration}}, \n    tv_transparency: {{tv_transparency}}, \n    tv_interrupt: {{tv_interrupt}}, \n  Filters: \n    Zones: \n      zone filter toggle on: {{zone_only}}, \n      Multi Zone toggle on: {{zone_multi}}, \n      Required zones: {{input_zones}}, \n      Entered Zones: {{initial_entered_zones}}, \n      Zone Filter TEST: {{'PASS (Multi)' if zone_multi_filter else 'PASS' if ( not zone_only or not zone_multi and zones|select('in', initial_entered_zones)|list|length ) else 'FAIL (Multi)' if zone_multi else 'FAIL' }}, \n    Required objects TEST: \n      Input: {{input_labels}}, \n      TEST: {{'PASS' if not labels|length or object in labels else 'FAIL'}}\n    presence entity (not home):\n      Entity: {{presence_entity}}\n      TEST:  {{'PASS' if not initial_home else 'FAIL'}}, \n    disabled times: {{disable_times}}, \n    State Filter: \n      state filter toggle on: {{state_only}}, \n      state filter entity: {{input_entity}}, \n      required states: {{input_states}}, \n      State Filter TEST: {{'PASS' if not state_only or states(input_entity) in states_filter else 'FAIL' }},\n"
+                            },
+                            "action": "logbook.log"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "alias": "Notifications enabled for object label",
+                    "condition": "template",
+                    "value_template": "{{ not labels|length or object in labels }}"
+                  },
+                  {
+                    "alias": "Notify on new object",
+                    "choose": [
+                      {
+                        "conditions": [
+                          "{{ not zone_only or (not zone_multi and zones|select('in', initial_entered_zones)|list|length > 0) or (zone_multi and initial_entered_zones|length > 0 and zones |reject('in', initial_entered_zones) |list |length == 0) }}",
+                          "{{ not initial_home }}",
+                          "{{ not state_only or states(input_entity) in states_filter }}"
+                        ],
+                        "sequence": [
+                          {
+                            "choose": [
+                              {
+                                "conditions": "{{ not group_target }}",
+                                "sequence": [
+                                  {
+                                    "device_id": "ee055f42bdc9b840267d0a1dbaa26e6b",
+                                    "domain": "mobile_app",
+                                    "type": "notify",
+                                    "title": "{{title}}",
+                                    "message": "{{message}}",
+                                    "data": {
+                                      "tag": "{{ id }}",
+                                      "group": "{{ camera }}-frigate-notification",
+                                      "color": "{{color}}",
+                                      "image": "/api/frigate/notifications/{{id}}/{{attachment}}.jpg?format=android",
+                                      "clickAction": "{{tap_action}}",
+                                      "ttl": "{{ iif(critical, 0, 3600000) }}",
+                                      "priority": "{{ iif(critical, 'high', 'normal') }}",
+                                      "notification_icon": "{{icon}}",
+                                      "channel": "{{channel}}",
+                                      "url": "{{tap_action}}",
+                                      "attachment": {
+                                        "url": "/api/frigate/notifications/{{id}}/{{attachment}}.jpg"
+                                      },
+                                      "push": {
+                                        "sound": "{{sound}}",
+                                        "interruption-level": "{{ iif(critical, 'critical', 'active') }}"
+                                      },
+                                      "entity_id": "{{ iif(ios_live_view, input_camera, '' ) }}",
+                                      "actions": [
+                                        {
+                                          "action": "URI",
+                                          "title": "{{button_1}}",
+                                          "uri": "{{url_1}}"
+                                        },
+                                        {
+                                          "action": "URI",
+                                          "title": "{{button_2}}",
+                                          "uri": "{{url_2}}"
+                                        },
+                                        {
+                                          "action": "{{ 'URI' if '/' in url_3 else url_3 }}",
+                                          "title": "{{button_3}}",
+                                          "uri": "{{url_3}}",
+                                          "destructive": true
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "conditions": "{{ tv }}",
+                                "sequence": [
+                                  {
+                                    "data": {
+                                      "title": "{{title}}",
+                                      "message": "{{message}}",
+                                      "data": {
+                                        "tag": "{{ id }}",
+                                        "group": "{{ camera }}-frigate-notification",
+                                        "color": "{{color}}",
+                                        "clickAction": "{{tap_action}}",
+                                        "ttl": "{{ iif(critical, 0, 3600000) }}",
+                                        "priority": "{{ iif(critical, 'high', 'normal') }}",
+                                        "notification_icon": "{{icon}}",
+                                        "channel": "{{channel}}",
+                                        "image": {
+                                          "url": "{{base_url}}/api/frigate/notifications/{{id}}/snapshot.jpg"
+                                        },
+                                        "fontsize": "{{tv_size}}",
+                                        "position": "{{tv_position}}",
+                                        "duration": "{{tv_duration}}",
+                                        "transparency": "{{tv_transparency}}",
+                                        "interrupt": "{{tv_interrupt}}",
+                                        "timeout": 30,
+                                        "url": "{{tap_action}}",
+                                        "attachment": {
+                                          "url": "/api/frigate/notifications/{{id}}/{{attachment}}.jpg"
+                                        },
+                                        "push": {
+                                          "sound": "{{sound}}"
+                                        },
+                                        "interruption-level": "{{ iif(critical, 'critical', 'active') }}",
+                                        "entity_id": "{{ iif(ios_live_view, input_camera, '' ) }}",
+                                        "actions": [
+                                          {
+                                            "action": "URI",
+                                            "title": "{{button_1}}",
+                                            "uri": "{{url_1}}"
+                                          },
+                                          {
+                                            "action": "URI",
+                                            "title": "{{button_2}}",
+                                            "uri": "{{url_2}}"
+                                          },
+                                          {
+                                            "action": "{{ 'URI' if '/' in url_3 else url_3 }}",
+                                            "title": "{{button_3}}",
+                                            "uri": "{{url_3}}",
+                                            "destructive": true
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "action": "notify.{{ group_target }}"
+                                  }
+                                ]
+                              }
+                            ],
+                            "default": [
+                              {
+                                "data": {
+                                  "title": "{{title}}",
+                                  "message": "{{message}}",
+                                  "data": {
+                                    "tag": "{{ id }}{{'-loitering' if loitering}}",
+                                    "group": "{{ camera }}-frigate-notification{{'-loitering' if loitering}}",
+                                    "color": "{{color}}",
+                                    "image": "/api/frigate/notifications/{{id}}/{{attachment}}.jpg?format=android",
+                                    "clickAction": "{{tap_action}}",
+                                    "ttl": "{{ iif(critical, 0, 3600000) }}",
+                                    "priority": "{{ iif(critical, 'high', 'normal') }}",
+                                    "notification_icon": "{{icon}}",
+                                    "channel": "{{channel}}",
+                                    "fontsize": "{{tv_size}}",
+                                    "position": "{{tv_position}}",
+                                    "duration": "{{tv_duration}}",
+                                    "transparency": "{{tv_transparency}}",
+                                    "interrupt": "{{tv_interrupt}}",
+                                    "url": "{{tap_action}}",
+                                    "attachment": {
+                                      "url": "/api/frigate/notifications/{{id}}/{{attachment}}.jpg"
+                                    },
+                                    "push": {
+                                      "sound": "{{sound}}",
+                                      "interruption-level": "{{ iif(critical, 'critical', 'active') }}"
+                                    },
+                                    "entity_id": "{{ iif(ios_live_view, input_camera, '' ) }}",
+                                    "actions": [
+                                      {
+                                        "action": "URI",
+                                        "title": "{{button_1}}",
+                                        "uri": "{{url_1}}"
+                                      },
+                                      {
+                                        "action": "URI",
+                                        "title": "{{button_2}}",
+                                        "uri": "{{url_2}}"
+                                      },
+                                      {
+                                        "action": "{{ 'URI' if '/' in url_3 else url_3 }}",
+                                        "title": "{{button_3}}",
+                                        "uri": "{{url_3}}",
+                                        "destructive": true
+                                      }
+                                    ]
+                                  }
+                                },
+                                "action": "notify.{{ group_target }}"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "repeat": {
+                      "sequence": [
+                        {
+                          "wait_for_trigger": [
+                            {
+                              "platform": "mqtt",
+                              "topic": "frigate/events",
+                              "payload": "{{ id }}",
+                              "value_template": "{{ value_json['after']['id'] }}"
+                            }
+                          ],
+                          "timeout": {
+                            "minutes": 2
+                          },
+                          "continue_on_timeout": false
+                        },
+                        {
+                          "variables": {
+                            "event": "{{ wait.trigger.payload_json }}",
+                            "loitering": "{{ loiter_timer and event['before']['motionless_count']/fps/60 < loiter_timer and event['after']['motionless_count']/fps/60 >= loiter_timer }}",
+                            "new_snapshot": "{{ update_thumbnail and event['before']['snapshot_time'] != event['after']['snapshot_time'] }}",
+                            "home": "{{ presence_entity != '' and is_state(presence_entity, 'home') }}",
+                            "presence_changed": "{{ presence_entity != '' and as_datetime(event['before']['frame_time']) < states[presence_entity].last_changed }}",
+                            "last_zones": "{{ event['before']['entered_zones'] |lower}}",
+                            "entered_zones": "{{ event['after']['entered_zones'] |lower}}",
+                            "zone_filter": "{{ not zone_only or zones|select('in', entered_zones)|list|length > 0 }}",
+                            "zone_multi_filter": "{{not zone_only or not zone_multi or ( entered_zones|list|length > 0 and zones and zones|reject('in', entered_zones)|list|length == 0 ) }}",
+                            "stationary_moved": "{{ event['after']['position_changes'] > event['before']['position_changes'] }}",
+                            "zone_only_changed": "{{ zone_only and (entered_zones|length > 0 and not last_zones|length) }}",
+                            "entered_zones_changed": "{{ zones|length > 0 and (zones|select('in', entered_zones)|list|length > 0 and not zones|select('in', last_zones)|list|length) }}",
+                            "state_true": "{{ not state_only or states(input_entity) in states_filter }}",
+                            "sub_label": "{{ event['after']['sub_label']}}",
+                            "sub_label_changed": "{{ sub_label != event['before']['sub_label'] }}",
+                            "update": "{{ alert_once or (new_snapshot and not loitering and not presence_changed and not zone_only_changed and not entered_zones_changed and not sub_label_changed) }}",
+                            "title": "{% if sub_label %} \n  {{title | replace('A Person', sub_label|title) | replace('Person', sub_label|title)}}\n{%else%}\n  {{title}}\n{%endif%}\n",
+                            "message": "{% if sub_label %} \n  {{message | replace('A Person', sub_label|title) | replace('Person', sub_label|title)}}\n{%else%}\n  {{message}}\n{%endif%}\n"
+                          }
+                        },
+                        {
+                          "alias": "Debug: write to Log",
+                          "choose": [
+                            {
+                              "conditions": [
+                                "{{debug}}"
+                              ],
+                              "sequence": [
+                                {
+                                  "data_template": {
+                                    "name": "Frigate Notification",
+                                    "message": "DEBUG (in loop): \n  Info: \n    Last Zones: {{last_zones}}, \n    Current zones: {{entered_zones}}, \n    sublabel: {{sub_label}},\n    iOS sound: {{update if not critical else 'yes due critical notifications'}}, \n    Android Sound: {{'disabled by alert once' if alert_once else 'enabled'}}, \n  Triggers: \n    New Snapshot: {{new_snapshot}}, \n    Presence Changed: {{presence_changed}}, \n    stationary moved: {{stationary_moved}}, \n    entered zones changed: {{entered_zones_changed}}, \n    sublabel changed: {{sub_label_changed}}, \n  Conditions: \n    Loitering: {{loitering}}\n      or \n    Presence Entity not home: {{'ON' if presence_entity != '' else 'OFF'}} - {{'PASS' if not home else 'FAIL'}}, \n    zone filter TEST: {{'ON' if zone_only else 'OFF'}} - {{'PASS' if zone_filter else 'FAIL'}}, \n    multi-zone filter: {{'OFF' if not zone_only or not zone_multi else 'ON'}} - {{'PASS' if not zone_only or not zone_multi or ( entered_zones|length and zones and zones |reject('in', entered_zones) |list |length == 0 ) else 'FAIL'}}, \n    state filter TEST: {{'ON' if state_only else 'OFF'}} - {{'PASS' if state_true else 'FAIL'}}\n\n    image: \"/api/frigate/notifications/{{id}}/{{attachment}}.jpg\"\n"
+                                  },
+                                  "action": "logbook.log"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "alias": "Notify on loitering or significant change",
+                          "choose": [
+                            {
+                              "conditions": "{{ loitering or (not home and zone_filter and zone_multi_filter and state_true and (new_snapshot or presence_changed or stationary_moved or zone_only_changed or entered_zones_changed or sub_label_changed)) }}",
+                              "sequence": [
+                                {
+                                  "choose": [
+                                    {
+                                      "conditions": "{{ not group_target }}",
+                                      "sequence": [
+                                        {
+                                          "device_id": "ee055f42bdc9b840267d0a1dbaa26e6b",
+                                          "domain": "mobile_app",
+                                          "type": "notify",
+                                          "title": "{{title}}",
+                                          "message": "{{message}}",
+                                          "data": {
+                                            "tag": "{{ id }}{{'-loitering' if loitering}}",
+                                            "group": "{{ camera }}-frigate-notification{{'-loitering' if loitering}}",
+                                            "color": "{{color}}",
+                                            "image": "/api/frigate/notifications/{{id}}/{{attachment}}.jpg?format=android",
+                                            "clickAction": "{{tap_action}}",
+                                            "ttl": "{{ iif(critical, 0, 3600000) }}",
+                                            "priority": "{{ iif(critical, 'high', 'normal') }}",
+                                            "alert_once": "{{ alert_once }}",
+                                            "notification_icon": "{{icon}}",
+                                            "channel": "{{channel}}",
+                                            "url": "{{tap_action}}",
+                                            "attachment": {
+                                              "url": "/api/frigate/notifications/{{id}}/{{attachment}}.jpg"
+                                            },
+                                            "push": {
+                                              "sound": "{{ iif(update, 'none', sound) }}",
+                                              "interruption-level": "{{ iif(critical, 'critical', 'active') }}"
+                                            },
+                                            "entity_id": "{{ iif(ios_live_view, input_camera, '' ) }}",
+                                            "actions": [
+                                              {
+                                                "action": "URI",
+                                                "title": "{{button_1}}",
+                                                "uri": "{{url_1}}"
+                                              },
+                                              {
+                                                "action": "URI",
+                                                "title": "{{button_2}}",
+                                                "uri": "{{url_2}}"
+                                              },
+                                              {
+                                                "action": "{{ 'URI' if '/' in url_3 else url_3 }}",
+                                                "title": "{{button_3}}",
+                                                "uri": "{{url_3}}",
+                                                "destructive": true
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "conditions": "{{ tv }}",
+                                      "sequence": [
+                                        {
+                                          "data": {
+                                            "title": "{{title}}",
+                                            "message": "{{message}}",
+                                            "data": {
+                                              "tag": "{{ id }}{{'-loitering' if loitering}}",
+                                              "group": "{{ camera }}-frigate-notification{{'-loitering' if loitering}}",
+                                              "color": "{{color}}",
+                                              "clickAction": "{{tap_action}}",
+                                              "ttl": "{{ iif(critical, 0, 3600000) }}",
+                                              "priority": "{{ iif(critical, 'high', 'normal') }}",
+                                              "alert_once": "{{ alert_once }}",
+                                              "notification_icon": "{{icon}}",
+                                              "channel": "{{channel}}",
+                                              "image": {
+                                                "url": "{{base_url}}/api/frigate/notifications/{{id}}/snapshot.jpg"
+                                              },
+                                              "fontsize": "{{tv_size}}",
+                                              "position": "{{tv_position}}",
+                                              "duration": "{{tv_duration}}",
+                                              "transparency": "{{tv_transparency}}",
+                                              "interrupt": "{{tv_interrupt}}",
+                                              "timeout": 30,
+                                              "url": "{{tap_action}}",
+                                              "attachment": {
+                                                "url": "/api/frigate/notifications/{{id}}/{{attachment}}.jpg"
+                                              },
+                                              "push": {
+                                                "sound": "{{ iif(update, 'none', sound) }}"
+                                              },
+                                              "interruption-level": "{{ iif(critical, 'critical', 'active') }}",
+                                              "entity_id": "{{ iif(ios_live_view, input_camera, '' ) }}",
+                                              "actions": [
+                                                {
+                                                  "action": "URI",
+                                                  "title": "{{button_1}}",
+                                                  "uri": "{{url_1}}"
+                                                },
+                                                {
+                                                  "action": "URI",
+                                                  "title": "{{button_2}}",
+                                                  "uri": "{{url_2}}"
+                                                },
+                                                {
+                                                  "action": "{{ 'URI' if '/' in url_3 else url_3 }}",
+                                                  "title": "{{button_3}}",
+                                                  "uri": "{{url_3}}",
+                                                  "destructive": true
+                                                }
+                                              ]
+                                            }
+                                          },
+                                          "action": "notify.{{ group_target }}"
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "default": [
+                                    {
+                                      "data": {
+                                        "title": "{{title}}",
+                                        "message": "{{message}}",
+                                        "data": {
+                                          "tag": "{{ id }}{{'-loitering' if loitering}}",
+                                          "group": "{{ camera }}-frigate-notification{{'-loitering' if loitering}}",
+                                          "color": "{{color}}",
+                                          "image": "/api/frigate/notifications/{{id}}/{{attachment}}.jpg?format=android",
+                                          "clickAction": "{{tap_action}}",
+                                          "ttl": "{{ iif(critical, 0, 3600000) }}",
+                                          "priority": "{{ iif(critical, 'high', 'normal') }}",
+                                          "alert_once": "{{ alert_once }}",
+                                          "notification_icon": "{{icon}}",
+                                          "channel": "{{channel}}",
+                                          "fontsize": "{{tv_size}}",
+                                          "position": "{{tv_position}}",
+                                          "duration": "{{tv_duration}}",
+                                          "transparency": "{{tv_transparency}}",
+                                          "interrupt": "{{tv_interrupt}}",
+                                          "url": "{{tap_action}}",
+                                          "attachment": {
+                                            "url": "/api/frigate/notifications/{{id}}/{{attachment}}.jpg"
+                                          },
+                                          "push": {
+                                            "sound": "{{ iif(update, 'none', sound) }}",
+                                            "interruption-level": "{{ iif(critical, 'critical', 'active') }}"
+                                          },
+                                          "entity_id": "{{ iif(ios_live_view, input_camera, '' ) }}",
+                                          "actions": [
+                                            {
+                                              "action": "URI",
+                                              "title": "{{button_1}}",
+                                              "uri": "{{url_1}}"
+                                            },
+                                            {
+                                              "action": "URI",
+                                              "title": "{{button_2}}",
+                                              "uri": "{{url_2}}"
+                                            },
+                                            {
+                                              "action": "{{ 'URI' if '/' in url_3 else url_3 }}",
+                                              "title": "{{button_3}}",
+                                              "uri": "{{url_3}}",
+                                              "destructive": true
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      "action": "notify.{{ group_target }}"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "until": "{{ not wait.trigger or wait.trigger.payload_json['type'] == 'end' }}"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "id": "1728006731846",
+        "alias": "Girls Moving At Night",
+        "description": ""
+      }
+    }
+  },
+  "automation:automation.turn_off_christmas_tree": {
+    "id": 12,
+    "type": "result",
+    "success": true,
+    "result": {
+      "config": {
+        "id": "1734221176359",
+        "alias": "Turn Off Christmas Tree",
+        "description": "",
+        "trigger": [
+          {
+            "platform": "time",
+            "at": "22:00:00"
+          }
+        ],
+        "condition": [
+          {
+            "condition": "state",
+            "entity_id": "switch.smart_plug_05_switch",
+            "state": "on",
+            "for": {
+              "hours": 0,
+              "minutes": 0,
+              "seconds": 30
+            }
+          }
+        ],
+        "action": [
+          {
+            "action": "switch.turn_off",
+            "metadata": {},
+            "data": {},
+            "target": {
+              "device_id": "84d5a4004d08f2e5d315ee20beec1873"
+            }
+          }
+        ],
+        "mode": "single"
+      }
+    }
+  },
+  "automation:automation.turn_on_christmas_tree": {
+    "id": 13,
+    "type": "result",
+    "success": true,
+    "result": {
+      "config": {
+        "id": "1734221232819",
+        "alias": "Turn On Christmas Tree",
+        "description": "",
+        "trigger": [
+          {
+            "platform": "time",
+            "at": "05:00:00"
+          }
+        ],
+        "condition": [
+          {
+            "condition": "state",
+            "entity_id": "switch.smart_plug_05_switch",
+            "state": "off",
+            "for": {
+              "hours": 0,
+              "minutes": 0,
+              "seconds": 1
+            }
+          }
+        ],
+        "action": [
+          {
+            "action": "switch.turn_on",
+            "data": {},
+            "target": {
+              "device_id": "84d5a4004d08f2e5d315ee20beec1873"
+            }
+          }
+        ],
+        "mode": "single"
+      }
+    }
+  },
+  "automation:automation.test_alert": {
+    "id": 14,
+    "type": "result",
+    "success": false,
+    "error": {
+      "code": "not_found",
+      "message": "Entity not found"
+    }
+  },
+  "automation:automation.send_notification": {
+    "id": 15,
+    "type": "result",
+    "success": false,
+    "error": {
+      "code": "not_found",
+      "message": "Entity not found"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+services:
+  app:
+    image: git.paynepride.com/nic/scriptorium:latest
+    container_name: scriptorium
+    env_file: .env          # see .env.example — SMTP_*, ESV_API_KEY, BASE_URL
+    environment:
+      TZ: "America/Chicago"
+      DATA_DIR: "/data"
+    volumes:
+      - /tank/encrypted/docker/scriptorium-zfs:/data
+    networks:
+      - phantomlink
+    restart: unless-stopped
+    mem_limit: 512m
+    memswap_limit: 512m
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.scriptorium.entrypoints: "websecure"
+      traefik.http.routers.scriptorium.rule: "Host(`scriptorium.paynepride.com`)"
+      traefik.http.routers.scriptorium.tls.certresolver: letsencrypt
+      traefik.http.routers.scriptorium.tls.domains[0].main: "paynepride.com"
+      traefik.http.routers.scriptorium.tls.domains[0].sans: "*.paynepride.com"
+      traefik.http.services.scriptorium.loadbalancer.server.port: "8000"
+    healthcheck:
+      test: ["CMD", "node", "-e",
+             "fetch('http://localhost:8000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+networks:
+  phantomlink:
+    external: true

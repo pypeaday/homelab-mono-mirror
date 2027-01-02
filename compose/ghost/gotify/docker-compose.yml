@@ -1,0 +1,40 @@
+services:
+  gotify:
+    image: "gotify/server:2.6.1"
+    container_name: "gotify"
+    environment:
+      TZ: "America/Chicago"
+      PUID: "1000"
+      PGID: "1000"
+    ports:
+      - "2346:80"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /tank/encrypted/docker/the-pit-zfs/gotify:/app/data:rw
+    restart: unless-stopped
+    mem_limit: "1g"
+    networks:
+      - phantomlink
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.gotify.rule: "Host(`gotify.paynepride.com`)"
+      traefik.http.routers.gotify.tls.certresolver: letsencrypt
+      traefik.http.routers.gotify.tls.domains[0].main: "paynepride.com"
+      traefik.http.routers.gotify.tls.domains[0].sans: "*.paynepride.com"
+      traefik.http.routers.gotify.middlewares: "authentik-forward@file"
+      # Machine/API paths bypass forward-auth (protected by gotify's own token auth).
+      # Higher priority than the browser router so phone apps/websockets work.
+      traefik.http.routers.gotify-api.rule: "Host(`gotify.paynepride.com`) && (PathPrefix(`/application`) || PathPrefix(`/client`) || PathPrefix(`/current`) || PathPrefix(`/message`) || PathPrefix(`/plugin`) || PathPrefix(`/stream`) || PathPrefix(`/user`) || PathPrefix(`/version`) || PathPrefix(`/health`) || PathPrefix(`/docs`))"
+      traefik.http.routers.gotify-api.priority: "100"
+      traefik.http.routers.gotify-api.service: "gotify"
+      traefik.http.routers.gotify-api.tls.certresolver: letsencrypt
+      traefik.http.routers.gotify-api.tls.domains[0].main: "paynepride.com"
+      traefik.http.routers.gotify-api.tls.domains[0].sans: "*.paynepride.com"
+      traefik.http.routers.gotify-outpost.rule: "Host(`gotify.paynepride.com`) && PathPrefix(`/outpost.goauthentik.io/`)"
+      traefik.http.routers.gotify-outpost.priority: "110"
+      traefik.http.routers.gotify-outpost.tls.certresolver: letsencrypt
+      traefik.http.routers.gotify-outpost.service: "authentik-outpost@file"
+      traefik.http.services.gotify.loadbalancer.server.port: "80"
+networks:
+  phantomlink:
+    external: true

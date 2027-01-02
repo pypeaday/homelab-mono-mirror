@@ -1,0 +1,7 @@
+generated_utc=2026-12-21T03:54:57Z
+exit=0
+debconf: delaying package configuration, since apt-utils is not installed
+badhash_exit=1
+installing restic...
+sha256sum: WARNING: 1 computed checksum did NOT match
+badhash_negative_test=passed

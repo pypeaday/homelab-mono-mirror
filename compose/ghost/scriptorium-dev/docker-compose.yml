@@ -1,0 +1,33 @@
+services:
+  scriptorium-dev:
+    image: git.paynepride.com/nic/scriptorium:review-151c98b
+    container_name: scriptorium-dev
+    volumes:
+      - /tank/encrypted/docker/scriptorium-dev-zfs:/data
+    environment:
+      TZ: "America/Chicago"
+      DATA_DIR: "/data"
+    env_file: .env
+    restart: unless-stopped
+    mem_limit: 512m
+    memswap_limit: 512m
+    networks:
+      - phantomlink
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.scriptorium-dev.entrypoints: "websecure"
+      traefik.http.routers.scriptorium-dev.rule: "Host(`scriptorium-dev.paynepride.com`)"
+      traefik.http.routers.scriptorium-dev.tls.certresolver: letsencrypt
+      traefik.http.routers.scriptorium-dev.tls.domains[0].main: "paynepride.com"
+      traefik.http.routers.scriptorium-dev.tls.domains[0].sans: "*.paynepride.com"
+      traefik.http.services.scriptorium-dev.loadbalancer.server.port: "8000"
+    healthcheck:
+      test: ["CMD", "node", "-e",
+             "fetch('http://localhost:8000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+networks:
+  phantomlink:
+    external: true

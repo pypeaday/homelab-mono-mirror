@@ -1,0 +1,24 @@
+{
+  "poll_interval_seconds": 60,
+  "backoff_max_seconds": 300,
+  "state_dir": "/data/state",
+  "outbox_dir": "/data/outbox",
+  "heartbeat_file": "/data/heartbeat.json",
+  "metrics_file": "/data/mailwatch.prom",
+  "accounts": [
+    {
+      "name": "dh-proton",
+      "tenant_hint": "dh",
+      "host": "127.0.0.1",
+      "port": 1143,
+      "user": "nic@mydigitalharbor.com",
+      "password_file": "/secrets/imap-password",
+      "tls": "starttls",
+      "tls_verify": false,
+      "cert_sha256": "",
+      "connect_timeout_seconds": 15,
+      "folders": ["INBOX", "Spam"],
+      "include_recipients": ["nic@mydigitalharbor.com"]
+    }
+  ]
+}

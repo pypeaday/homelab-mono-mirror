@@ -1,0 +1,48 @@
+2026-12-29	homelab-stack	FAIL env copy
+2026-12-29	homelab-stack	FAIL post-verify: homelab-stack-gwl-marg-tracker-1(wrong-source) homelab-stack-santa-tracker-1(wrong-source) homelab-stack-dad-can-i-wear-this-1(wrong-source) homelab-stack-luke-and-lunges-1(wrong-source)
+2026-12-28	homelab-stack	9 containers	OK
+2026-12-29	media-stack	6 containers	OK
+2026-12-29	observability	FAIL post-verify: signoz-gotify-bridge(restarting)
+2026-12-28	observability	10 containers	OK
+2026-12-29	immich	4 containers	OK
+2026-12-29	authentik	4 containers	OK
+2026-12-29	actual	FAIL post-verify: actual-dash(not-adopted) actual-import(not-adopted)
+2026-12-29	archivebox	3 containers	OK
+2026-12-29	arrs	12 containers	OK
+2026-12-29	beszel	2 containers	OK
+2026-12-29	brainrot	1 containers	OK
+2026-12-29	code-server	1 containers	OK
+2026-12-29	container-registry	2 containers	OK
+2026-12-29	domain-locker	3 containers	OK
+2026-12-29	forgejo	3 containers	OK
+2026-12-29	freshrss	1 containers	OK
+2026-12-29	frigate	1 containers	OK
+2026-12-29	gotify	1 containers	OK
+2026-12-29	homebox	1 containers	OK
+2026-12-29	installer	1 containers	OK
+2026-12-29	kanboard	1 containers	OK
+2026-12-29	karakeep	3 containers	OK
+2026-12-29	linkding	1 containers	OK
+2026-12-29	manyfold	3 containers	OK
+2026-12-29	meme-search	3 containers	OK
+2026-12-29	minio	1 containers	OK
+2026-12-29	monitoring-visibility	1 containers	OK
+2026-12-29	nextcloud	4 containers	OK
+2026-12-29	paperless-ngx	3 containers	OK
+2026-12-29	schnese-loan	1 containers	OK
+2026-12-29	scriptorium	1 containers	OK
+2026-12-29	searxng	2 containers	OK
+2026-12-29	stirlingtools	1 containers	OK
+2026-12-29	actual	3 containers	OK - helpers recreated canonical; old helpers preserved stopped
+2026-12-29	affine	4 containers	OK - recreated canonical; migration job exit 0
+2026-12-29	scriptorium-dev	1 containers	OK - adopted canonical review compose
+2026-12-29	notifiq-edge	1 container	OK - recreated canonical; token moved out of Komodo clone; initial token-mode error fixed
+2026-12-29	temporalio	5 containers	OK-DORMANT - canonical env copied; all containers remain intentionally stopped
+2026-12-29	komodo-state	archive	OK - legacy root-disk key volumes copied into komodo-zfs retirement archive; no deletion
+2026-12-29	komodo-periphery-aurora	1 container	OK - keys archived; agent stopped; no deletion
+2026-12-29	komodo-periphery-ghost-vault	1 container	OK - keys archived; agent stopped; no deletion
+2026-12-29	compose-env-store	29 env files	OK - env files moved into compose-env-zfs with symlinks; post-move snapshot created
+2026-12-29	komodo-retirement	core+agents	OK - all reachable Komodo agents stopped; babyblue/miix unreachable; no deletion
+2026-12-29	observability	final	OK - canonical compose adoption accepted; gotify bridge stable; migrator containers are one-shot exits
+2026-12-29	migration-final	fleet	OK - no unhealthy or restarting containers in final audit; 64 running containers keep old labels until natural recreate
+2026-12-29	actual-auth	repair	OK - password machine user restored; live sync id corrected; dashboard generated fresh data
